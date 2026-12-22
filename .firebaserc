@@ -1,0 +1,7 @@
+{
+  "projects": {
+    "prod": "pip-s-stall"
+  },
+  "targets": {},
+  "etags": {}
+}
