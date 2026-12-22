@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pip's PM Stand</title>
+<meta name="description" content="Learn product management the lemonade way: 66 short, colorful lessons and 403 topics, from easy to hard, with games and flashcards.">
+<meta name="theme-color" content="#ffd23f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M22 4q6 0 6 5-4 1-7-2z' fill='%232bb673' stroke='%231d1a24' stroke-width='1.8'/%3E%3Cellipse cx='15' cy='18' rx='12' ry='9' transform='rotate(-25 15 18)' fill='%23ffd23f' stroke='%231d1a24' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, playful like a children's activity book, but every term is the real one
+   IDEA Pip's lemonade-stand activity book: a board-game path of lessons, sticker stars, flip cards
+   PICTURE an illustrated lemonade stand with Pip waving to a thirsty kid; each lesson then plays a game
+   COLOUR lemon yellow ground, coral awning stripes, thirteen level colours so each level has its own memory colour
+   TYPE Fredoka 600 display + Nunito text
+   LAYOUT laptop: title and progress left, stand scene right, then level bands with name left and path right; phone: title, scene, buttons, then stacked bands */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16131c);--ink:light-dark(#1d1a24,#f6f2ea);--soft:light-dark(#57525f,#bdb6c8);--card:light-dark(#ffffff,#221e2a);--line:light-dark(#e6e1d6,#3b3547);--hero:light-dark(#ffd23f,#251f0c);--hi:light-dark(#1d1a24,#fff0b3);--sun:light-dark(#fff2a6,#4a3f17);--wall:light-dark(#fff9e3,#3a3220);--grass:light-dark(#f2bd1d,#1b1608);--coral:#ff5a5f;--gold:#ffbf1a;--ok:light-dark(#0f7a4b,#5ee0a0);--okbg:light-dark(#e1f7ea,#123222);--no:light-dark(#bf2229,#ff8a8f);--nobg:light-dark(#ffe6e7,#3a1517)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+.lv1{--c:#2bb673;--on:#0b2a1b;--t:light-dark(#e2f6eb,#13291e)}
+.lv2{--c:#2f9be0;--on:#06233a;--t:light-dark(#e1f0fb,#11243a)}
+.lv3{--c:#14a89e;--on:#032220;--t:light-dark(#dff5f3,#0f2725)}
+.lv4{--c:#ff8a1f;--on:#3a1d00;--t:light-dark(#fff0de,#33210c)}
+.lv5{--c:#f2b100;--on:#2e2200;--t:light-dark(#fff6d6,#2e260c)}
+.lv6{--c:#f0464f;--on:#2e0508;--t:light-dark(#ffe4e5,#36161a)}
+.lv7{--c:#d6336c;--on:#ffffff;--t:light-dark(#ffe6ef,#36141f)}
+.lv8{--c:#8a5cf6;--on:#ffffff;--t:light-dark(#efe9ff,#221a3b)}
+.lv9{--c:#6fae1c;--on:#162400;--t:light-dark(#eef7df,#1c2610)}
+.lv10{--c:#c9772b;--on:#2a1300;--t:light-dark(#f8eadb,#2e1f12)}
+.lv11{--c:#4f5bd5;--on:#ffffff;--t:light-dark(#e7e9fb,#1a1d3a)}
+.lv12{--c:#00a6d6;--on:#00222c;--t:light-dark(#dcf3fa,#0c2730)}
+.lv13{--c:light-dark(#2b2d42,#ffd23f);--on:light-dark(#ffd23f,#2b2d42);--t:light-dark(#e8e9f1,#1e1f2e)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,system-ui,sans-serif;font-weight:600;letter-spacing:-.01em;line-height:1.1;margin:0;text-wrap:balance}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lw{max-width:820px;margin:0 auto}
+.lpad{padding:0 max(5vw,16px) 56px}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px;padding:8px max(5vw,16px);background:var(--hero);color:var(--hi);border-bottom:2px solid color-mix(in srgb,var(--hi) 14%,transparent)}
+@media(min-width:900px){.top{position:sticky;top:0;z-index:20}}
+.brand{display:flex;align-items:center;gap:8px;min-height:44px;font:600 21px Fredoka,sans-serif;text-decoration:none}
+.brand svg{width:30px;height:30px;flex:none}
+.tabs{display:flex;flex-wrap:wrap;gap:4px}
+.tabs a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px;border-radius:999px;text-decoration:none;font:600 16px Fredoka,sans-serif}
+.tabs a:hover{background:color-mix(in srgb,var(--hi) 10%,transparent)}
+.tabs a[aria-current]{background:var(--hi);color:var(--hero)}
+.badge{min-width:24px;padding:0 7px;border-radius:999px;background:var(--coral);color:#fff;font-size:14px;line-height:24px;text-align:center}
+.badge:empty{display:none}
+.hero{background:var(--hero);color:var(--hi);padding-bottom:0}
+.hgrid{max-width:1240px;margin:0 auto;display:grid;gap:14px 48px;grid-template-areas:"t" "p" "c"}
+@media(min-width:820px){.hgrid{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-areas:"t p" "c p"}}
+.ht{grid-area:t;align-self:end}
+.hp{grid-area:p;align-self:end}
+.hc{grid-area:c;padding-bottom:clamp(24px,4vw,56px)}
+.hero h1{font-size:clamp(34px,4.8vw,52px);line-height:1.05}
+.lede{font-size:18px;max-width:32em;margin:14px 0 0}
+.hp svg{display:block;width:100%;height:auto}
+.meter{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 18px;font-weight:700}
+.mbar{flex:1 1 180px;height:14px;border-radius:99px;background:color-mix(in srgb,var(--hi) 16%,transparent);overflow:hidden}
+.mbar i{display:block;width:0;height:100%;border-radius:inherit;background:var(--hi);transition:width .5s}
+.cta,.lnext{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 20px;border-radius:999px;border:2px solid currentColor;background:transparent;font:600 17px Fredoka,sans-serif;text-decoration:none;cursor:pointer}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.hero .btn.pri,.rhead .btn.pri{background:var(--hi);color:var(--hero);border-color:var(--hi)}
+.btn.sm{min-height:44px;padding:8px 16px;font-size:16px}
+.btn.isdone{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.why{border-bottom:1px solid var(--line)}
+.why h2{font-size:28px;margin-bottom:16px}
+.wgrid{display:grid;gap:16px 28px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.wgrid p{margin:0;color:var(--soft);font-size:16px}
+.wgrid b{display:flex;align-items:center;gap:8px;color:var(--ink);font:600 19px Fredoka,sans-serif;margin-bottom:4px}
+.wgrid b::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--c);flex:none}
+.lvl{background:var(--t)}
+.lgrid{max-width:1240px;margin:0 auto;display:grid;gap:16px 48px}
+@media(min-width:820px){.lgrid{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}.lside{position:sticky;top:90px;align-self:start}}
+.lside h2{font-size:clamp(30px,4vw,44px)}
+.lside p{margin:10px 0 0;color:var(--soft)}
+.lside .lprog{color:var(--ink);font-weight:700}
+.path{list-style:none;margin:0;padding:0;display:grid;gap:12px;position:relative}
+.path::before{content:"";position:absolute;left:38px;top:24px;bottom:24px;border-left:4px dotted var(--c)}
+.path li{position:relative}
+.row{display:grid;grid-template-columns:52px minmax(0,1fr) 32px;align-items:center;gap:14px;padding:12px 14px 12px 12px;background:var(--card);border:2px solid transparent;border-radius:20px;text-decoration:none;box-shadow:0 3px 0 color-mix(in srgb,var(--c) 50%,transparent)}
+.row:hover{border-color:var(--c)}
+.num{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--c);color:var(--on);font:600 22px Fredoka,sans-serif;text-decoration:none;flex:none}
+.rt b{display:block;font:600 19px/1.2 Fredoka,sans-serif}
+.rt small{display:block;margin-top:2px;color:var(--soft);font-size:15px}
+.star svg{display:block;width:30px;height:30px;fill:var(--line)}
+.done .star svg{fill:var(--gold)}
+.lhead{background:var(--t)}
+.lnav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:22px;font-weight:700}
+.ltitle{display:flex;align-items:center;gap:18px}
+.bignum{flex:none;display:grid;place-items:center;width:clamp(64px,10vw,92px);aspect-ratio:1;border-radius:50%;background:var(--c);color:var(--on);font:600 clamp(30px,5vw,44px) Fredoka,sans-serif;box-shadow:4px 5px 0 var(--ink)}
+.lhead h1{font-size:clamp(32px,5vw,52px);line-height:1.05}
+.lmeta{margin:16px 0 0;color:var(--soft)}
+.blk{padding:28px 0;border-bottom:2px dashed var(--line)}
+.blk h2{display:flex;align-items:center;gap:12px;font-size:24px;margin-bottom:12px}
+.blk h2::before{content:"";width:13px;height:13px;border-radius:3px;background:var(--c);transform:rotate(45deg);flex:none}
+.story p{margin:0;font-size:19px}
+.story .see{margin-top:14px;padding:14px 16px;border-radius:16px;background:var(--t);font-size:17px}
+.big{margin:0;font:500 clamp(22px,3vw,28px)/1.3 Fredoka,sans-serif}
+.flips{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
+.flip{display:flex;flex-direction:column;justify-content:center;gap:6px;min-height:100px;padding:14px 16px;border-radius:18px;border:2px solid var(--c);background:var(--card);text-align:left;cursor:pointer}
+.flip .fr{font:600 20px/1.2 Fredoka,sans-serif}
+.flip .tp{font-size:14px;color:var(--soft)}
+.flip .bk{display:none;font-size:16px}
+.flip.on{background:var(--c);color:var(--on)}
+.flip.on .fr{font-size:16px}
+.flip.on .bk{display:block}
+.flip.on .tp{display:none}
+.hook{display:inline-block;margin:4px 0 0;padding:16px 24px;border-radius:20px;background:var(--c);color:var(--on);font:600 clamp(24px,4vw,32px)/1.15 Fredoka,sans-serif;transform:rotate(-1.5deg);box-shadow:4px 5px 0 var(--ink)}
+.hint{margin:12px 0 0;color:var(--soft);font-size:15px}
+.flips+.hint,.blk h2+.hint{margin:-4px 0 14px}
+.gq{margin:0 0 14px;font:600 20px/1.3 Fredoka,sans-serif}
+.opts{display:grid;gap:10px}
+.opt,.chip,.ochip{min-height:48px;padding:10px 16px;border:2px solid var(--line);border-radius:16px;background:var(--card);text-align:left;cursor:pointer}
+.opt:hover,.chip:hover,.ochip:hover{border-color:var(--c)}
+.chip{border-radius:999px;font-weight:700}
+.ok{background:var(--okbg)!important;border-color:var(--ok)!important;color:var(--ink)}
+.no{background:var(--nobg)!important;border-color:var(--no)!important}
+.opt:disabled,.chip:disabled{cursor:default}
+.prow{padding:12px 0;border-top:1px solid var(--line)}
+.prow p{margin:0 0 8px;font-weight:700}
+.chips,.pool{display:flex;flex-wrap:wrap;gap:8px}
+.solved .chip:not(.ok){opacity:.4}
+.seq{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px;counter-reset:s}
+.seq li{display:flex;align-items:center;gap:10px}
+.seq li::before{counter-increment:s;content:counter(s);flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--c);color:var(--on);font:600 16px Fredoka,sans-serif}
+.seq .ochip{flex:1;font-weight:700}
+.slot{flex:1;min-height:48px;display:flex;align-items:center;padding:0 16px;border:2px dashed var(--line);border-radius:16px;color:var(--soft);font-size:15px}
+.fb{margin:16px 0 0;padding:12px 16px;border:2px solid transparent;border-radius:16px}
+.fb:empty{display:none}
+label{display:block;font-weight:700}
+textarea{display:block;width:100%;margin-top:8px;padding:12px 14px;border:2px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);font:17px/1.5 Nunito,sans-serif;resize:vertical}
+textarea:focus{outline:3px solid var(--c);outline-offset:1px}
+.lfoot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding-top:28px}
+.rhead{background:var(--hero);color:var(--hi)}
+.rhead h1{font-size:clamp(32px,5vw,48px)}
+.rhead p{max-width:38em;margin:12px 0 0;font-size:18px}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.seg button{min-height:44px;padding:8px 18px;border:2px solid var(--hi);border-radius:999px;background:transparent;color:var(--hi);font:600 16px Fredoka,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--hi);color:var(--hero)}
+.rcount{margin:28px 0 12px;color:var(--soft)}
+.fcard{width:100%;min-height:clamp(240px,40vh,340px);display:flex;flex-direction:column;justify-content:center;gap:16px;padding:28px;border:3px solid var(--c);border-radius:28px;background:var(--t);text-align:left;cursor:pointer;box-shadow:6px 7px 0 var(--c)}
+.fq{font:600 clamp(24px,4vw,32px)/1.2 Fredoka,sans-serif}
+.fa{padding-top:16px;border-top:2px dashed var(--c);font-size:20px}
+.ftap{color:var(--soft);font-size:16px}
+.rbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.dots i{display:inline-block;width:12px;height:12px;margin-right:4px;border-radius:50%;background:var(--line);vertical-align:middle}
+.dots i.f{background:var(--c)}
+.empty{margin-top:28px;padding:28px;border:2px dashed var(--line);border-radius:24px}
+.empty h2{font-size:26px}
+.empty p{margin:10px 0 18px}
+.wall{padding:28px 0;border-bottom:2px dashed var(--line)}
+.wall h2{font-size:26px;margin-bottom:14px}
+.wall ol{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+.wall li{display:flex;align-items:flex-start;gap:14px;padding:12px;border-radius:18px;background:var(--t)}
+.wall .num{width:44px;height:44px;font-size:19px}
+.wall b{display:block;font-size:15px;color:var(--soft)}
+.hk{position:relative;display:block;width:100%;min-height:44px;margin-top:2px;padding:4px 0;border:0;background:none;font:600 21px/1.2 Fredoka,sans-serif;text-align:left;cursor:pointer}
+.hk .pk{display:none}
+.hk.cov .hv{visibility:hidden}
+.hk.cov .pk{position:absolute;inset:0;display:flex;align-items:center;padding:0 14px;border-radius:12px;background:var(--c);color:var(--on);font-size:16px}
+.foot{padding:28px max(5vw,16px) 40px;border-top:1px solid var(--line);color:var(--soft);font-size:15px}
+.foot p{max-width:70em;margin:0 0 8px}
+.party{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}
+.party i{position:absolute;top:-16px;width:10px;height:14px;border-radius:3px;animation:fall 1.4s ease-in forwards}
+@keyframes fall{to{transform:translate(var(--dx),105vh) rotate(var(--r))}}
+.shake{animation:sh .25s 2}
+@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.wall li>div{flex:1}
+.tsearch{display:block;width:100%;max-width:560px;min-height:50px;margin-top:18px;padding:10px 18px;border:2px solid var(--hi);border-radius:999px;background:var(--card);color:var(--ink);font:17px Nunito,sans-serif}
+.tcount{margin:12px 0 0;font-weight:700}
+.tlist{list-style:none;margin:0;padding:24px 0 0;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+.trow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;height:100%;padding:12px 14px;border:2px solid transparent;border-radius:16px;background:var(--t);text-decoration:none}
+.trow:hover{border-color:var(--c)}
+.trow b{font:600 18px/1.25 Fredoka,sans-serif}
+.trow i{align-self:start;padding:2px 10px;border-radius:999px;background:var(--c);color:var(--on);font-style:normal;font-size:13px;font-weight:700;white-space:nowrap}
+.trow span{grid-column:1/-1;color:var(--soft);font-size:15px}
+.tempty{padding:24px 0;color:var(--soft)}
+.rsel{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:14px;font-weight:700}
+.rsel select{min-height:44px;padding:8px 12px;border:2px solid var(--hi);border-radius:12px;background:var(--card);color:var(--ink);font:16px Nunito,sans-serif}
+.fkind{font-size:14px;font-weight:700;color:var(--soft)}
+@media(max-width:600px){.top{padding-top:4px;padding-bottom:6px}.brand{font-size:19px}.tabs{width:100%;flex-wrap:nowrap;gap:0;overflow-x:auto}.tabs a{flex:none;padding:6px 9px;font-size:15px}.story p{font-size:18px}.row{gap:12px}.rt b{font-size:18px}.fcard{padding:22px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#map"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M22 4q6 0 6 5-4 1-7-2z" fill="#2bb673" stroke="#1d1a24" stroke-width="1.8" stroke-linejoin="round"/><ellipse cx="15" cy="18" rx="12" ry="9" transform="rotate(-25 15 18)" fill="#ffd23f" stroke="#1d1a24" stroke-width="2"/><path d="M9 15q3-4 8-4" stroke="#fff6c2" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>Pip's PM Stand</a>
+  <nav class="tabs" aria-label="Sections"><a href="#map" data-t="map">Lessons</a><a href="#topics" data-t="topics">Topics</a><a href="#review" data-t="review">Review <span class="badge" id="due"></span></a><a href="#hooks" data-t="hooks">Memory wall</a></nav>
+</header>
+
+<div id="home">
+  <section class="hero band">
+    <div class="hgrid">
+      <div class="ht">
+        <h1>Learn product management the lemonade way</h1>
+        <p class="lede">66 short lessons and 403 topics, from easy to hard. Follow Pip as a tiny lemonade stand grows into a real company, and pick up every product management idea along the way.</p>
+      </div>
+      <div class="hp">
+        <svg viewBox="0 0 520 346" role="img" aria-labelledby="scT">
+          <title id="scT">Pip waves from a striped lemonade stand while a thirsty kid with a soccer ball walks up</title>
+          <defs>
+            <pattern id="aw" width="85" height="40" patternUnits="userSpaceOnUse" x="100"><rect width="42.5" height="40" fill="#ff5a5f"/><rect x="42.5" width="42.5" height="40" fill="#ffffff"/></pattern>
+            <g id="cup"><path d="M0 0h24l-3.5 26h-17z" fill="#fff" stroke="#1d1a24" stroke-width="2.5" stroke-linejoin="round"/><path d="M1.4 7h21.2l-2.4 17h-16.4z" fill="#ffe066"/></g>
+            <g id="lem"><ellipse rx="13" ry="9" fill="#ffd23f" stroke="#1d1a24" stroke-width="2.5"/><path d="M-6 -3q4 -3 9 -1" stroke="#fff6c2" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>
+          </defs>
+          <circle cx="446" cy="74" r="58" fill="var(--sun)"/>
+          <ellipse cx="272" cy="333" rx="200" ry="9" fill="#000" opacity=".12"/>
+          <rect x="122" y="128" width="296" height="130" fill="var(--wall)"/>
+          <rect x="108" y="96" width="14" height="236" rx="3" fill="#8a5a3b"/><rect x="108" y="96" width="5" height="236" fill="#a8734f"/>
+          <rect x="418" y="96" width="14" height="236" rx="3" fill="#8a5a3b"/><rect x="418" y="96" width="5" height="236" fill="#a8734f"/>
+          <path d="M228 232L203 174" stroke="#2bb673" stroke-width="17" stroke-linecap="round"/>
+          <circle cx="200" cy="166" r="10" fill="#c68657"/>
+          <path d="M218 262v-14q0-44 52-44t52 44v14z" fill="#2bb673"/>
+          <path d="M252 206q18 12 36 0" stroke="#1f9a5e" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <rect x="262" y="194" width="16" height="14" fill="#b9784c"/>
+          <circle cx="238" cy="178" r="7" fill="#c68657"/><circle cx="302" cy="178" r="7" fill="#c68657"/>
+          <circle cx="270" cy="176" r="32" fill="#c68657"/>
+          <path d="M240 168q-2 8 0 14M300 168q2 8 0 14" stroke="#3a2a20" stroke-width="5" stroke-linecap="round"/>
+          <path d="M236 160q0-34 34-34t34 34z" fill="#ffd23f" stroke="#1d1a24" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M296 158q26 0 34 8q-14 4-36 2z" fill="#ffd23f" stroke="#1d1a24" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="270" cy="126" r="4.5" fill="#ff5a5f"/>
+          <circle cx="258" cy="180" r="4" fill="#1d1a24"/><circle cx="283" cy="180" r="4" fill="#1d1a24"/>
+          <path d="M258 192q12.5 11 25 0" stroke="#1d1a24" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+          <circle cx="249" cy="190" r="5" fill="#ff8a8a" opacity=".65"/><circle cx="292" cy="190" r="5" fill="#ff8a8a" opacity=".65"/>
+          <path d="M100 96H440V128a21.25 14 0 0 1 -42.5 0a21.25 14 0 0 1 -42.5 0a21.25 14 0 0 1 -42.5 0a21.25 14 0 0 1 -42.5 0a21.25 14 0 0 1 -42.5 0a21.25 14 0 0 1 -42.5 0a21.25 14 0 0 1 -42.5 0a21.25 14 0 0 1 -42.5 0Z" fill="url(#aw)" stroke="#1d1a24" stroke-width="3" stroke-linejoin="round"/>
+          <rect x="101.5" y="97.5" width="337" height="7" fill="#1d1a24" opacity=".14"/>
+          <rect x="196" y="82" width="6" height="15" fill="#1d1a24"/><rect x="338" y="82" width="6" height="15" fill="#1d1a24"/>
+          <rect x="168" y="32" width="204" height="52" rx="12" fill="#fff" stroke="#1d1a24" stroke-width="3"/>
+          <text x="270" y="67" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="600" font-size="26" fill="#e8434a">PIP'S STAND</text>
+          <rect x="96" y="250" width="348" height="82" fill="#e9965a" stroke="#1d1a24" stroke-width="3"/>
+          <path d="M154 252v78M212 252v78M328 252v78M386 252v78" stroke="#d07c42" stroke-width="3"/>
+          <rect x="97.5" y="252" width="345" height="7" fill="#000" opacity=".1"/>
+          <rect x="86" y="238" width="368" height="16" rx="6" fill="#f6b47c" stroke="#1d1a24" stroke-width="3"/>
+          <rect x="172" y="268" width="196" height="50" rx="8" fill="#24443a" stroke="#8a5a3b" stroke-width="5"/>
+          <text x="270" y="301" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="500" font-size="23" fill="#fff">Problem first!</text>
+          <g transform="translate(372 194)"><path d="M30 10q16 0 16 14t-16 14" stroke="#1d1a24" stroke-width="3" fill="none"/><rect width="32" height="44" rx="7" fill="#fff" fill-opacity=".75" stroke="#1d1a24" stroke-width="3"/><rect x="3" y="12" width="26" height="29" rx="5" fill="#ffe066"/><circle cx="14" cy="25" r="6" fill="#fff6b0" stroke="#e0b000" stroke-width="2"/></g>
+          <use href="#cup" x="124" y="212"/><use href="#cup" x="154" y="212"/><use href="#cup" x="184" y="212"/>
+          <use href="#lem" x="300" y="229"/><use href="#lem" x="327" y="230"/><use href="#lem" x="313" y="216"/>
+          <rect x="48" y="304" width="7" height="27" fill="#2a1d16"/><rect x="61" y="304" width="7" height="27" fill="#2a1d16"/>
+          <path d="M38 312l12-44h16l12 44z" fill="#2f9be0" stroke="#1d1a24" stroke-width="2.5" stroke-linejoin="round"/>
+          <circle cx="38" cy="246" r="8" fill="#2a1d16"/><circle cx="78" cy="246" r="8" fill="#2a1d16"/>
+          <circle cx="58" cy="252" r="17" fill="#8d5a3b"/>
+          <path d="M41 250q0-17 17-17t17 17q-8-6-17-6t-17 6z" fill="#2a1d16"/>
+          <circle cx="63" cy="253" r="2.6" fill="#1d1a24"/><circle cx="71" cy="253" r="2.6" fill="#1d1a24"/>
+          <circle cx="68" cy="262" r="2.6" fill="#1d1a24"/>
+          <path d="M44 236q-4 6 0 9q4-3 0-9z" fill="#5fb8f5"/>
+          <circle cx="92" cy="320" r="10" fill="#fff" stroke="#1d1a24" stroke-width="2.5"/><path d="M92 314.5l4.5 3.2-1.7 5h-5.6l-1.7-5z" fill="#1d1a24"/>
+          <rect x="6" y="182" width="104" height="38" rx="14" fill="#fff" stroke="#1d1a24" stroke-width="2.5"/>
+          <path d="M50 219l6 12 8-12" fill="#fff" stroke="#1d1a24" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M51.5 218.6h11" stroke="#fff" stroke-width="3"/>
+          <text x="58" y="207" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="600" font-size="20" fill="#1d1a24">Thirsty!</text>
+        </svg>
+      </div>
+      <div class="hc">
+        <div class="meter"><div class="mbar"><i id="mbar"></i></div><span id="mtxt">0 of 66 lessons done</span></div>
+        <div class="cta"><a class="btn pri" id="go" href="#lesson-1">Start lesson 1</a><a class="btn" href="#topics">Browse all 403 topics</a></div>
+      </div>
+    </div>
+  </section>
+  <section class="why band">
+    <div class="wrap">
+      <h2>Why this sticks</h2>
+      <div class="wgrid">
+        <p class="lv1"><b>One story</b>Every lesson happens at Pip's stand, so each new idea hooks onto the one before it.</p>
+        <p class="lv2"><b>A picture</b>Each lesson gives you a silly scene to imagine. Pictures last longer than words.</p>
+        <p class="lv3"><b>A game</b>You test yourself straight away. Pulling an answer out of your head makes it stronger.</p>
+        <p class="lv4"><b>Your own words</b>You explain each lesson back, as if you were talking to a 5-year-old.</p>
+        <p class="lv6"><b>Smart review</b>Every topic becomes a flashcard that comes back just before you'd forget it: after 1 day, then 2, 4, 7 and 15.</p>
+      </div>
+    </div>
+  </section>
+  <div id="levels"></div>
+</div>
+
+<main id="view" hidden></main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>Your progress, notes and review schedule are saved in this browser only.</p>
+    <p>Frameworks and the people behind them: the four big risks (Marty Cagan), jobs to be done and disruptive innovation (Clayton Christensen), opportunity solution trees (Teresa Torres), Kano model (Noriaki Kano), Five Forces (Michael Porter), blue ocean strategy (W. Chan Kim and Renée Mauborgne), Business Model and Value Proposition Canvas (Alexander Osterwalder), Lean Canvas (Ash Maurya), Crossing the Chasm (Geoffrey Moore), RICE (Intercom), ICE and the product-market fit survey (Sean Ellis), skateboard-to-car MVP (Henrik Kniberg), user story mapping (Jeff Patton), pirate metrics (Dave McClure), HEART (Google), Hook model (Nir Eyal), Lean Startup (Eric Ries), Shape Up (Basecamp), usability heuristics (Jakob Nielsen), PR-FAQ (Amazon), CIRCLES (Lewis Lin).</p>
+  </div>
+</footer>
+
+<script>
+{
+const LV=[
+{n:"Sprout",d:"The basics: what a product is, what a PM does, and how a PM thinks."},
+{n:"Explorer",d:"Get to know the people you build for, and test ideas before you build."},
+{n:"Strategist",d:"See the whole market and choose where to play."},
+{n:"Scorekeeper",d:"Measure what matters and find answers in data."},
+{n:"Planner",d:"Choose what to build first, and write it down clearly."},
+{n:"Builder",d:"Work with a team to build it, step by step."},
+{n:"Maker",d:"Design it well and understand the tech behind it."},
+{n:"Launcher",d:"Ship it, test it, and keep it healthy after launch."},
+{n:"Grower",d:"Bring in more users, keep them, and find product-market fit."},
+{n:"Treasurer",d:"Prices, profits, and working with other companies."},
+{n:"Leader",d:"Lead people, tell the story, and do the right thing."},
+{n:"Specialist",d:"Different kinds of products and PM jobs, including AI."},
+{n:"Captain",d:"Your tools, getting hired, and the final boss: PM interviews."}
+];
+const L=[];
+L.push(
+{id:"product",lv:1,t:"What is a product?",k:"Product, user, customer, value",
+s:"It's a hot day at the park. Pip sees kids sweating and frowning after playing. So Pip makes cold lemonade and sells it for 10 coins a cup. The kids smile. That lemonade is a product: it fixes a problem for someone.",
+p:"a sweaty, grumpy kid turning into a smiling kid holding a cold cup.",
+b:"A product is anything that solves a problem for someone. Apps, toothbrushes, bus rides and lemonade are all products.",
+w:[["Product","A thing or service people use to solve a problem."],["User","The person who uses the product."],["Customer","The person who pays. Sometimes the same as the user, sometimes not."],["Value","How much better someone's life gets because of your product."],["Product thinking","Always asking: who is this for, what problem does it solve, and how will we know it worked?"]],
+h:"Problem, product, smile.",
+g:{k:"mcq",q:"Pip's mom pays for a cup, but Pip's little brother drinks it. Who is the user?",o:["Mom","The little brother","Pip","The lemons"],a:1,ex:"The user is whoever uses it. Mom is the customer, because she pays. At work this happens a lot: a company buys software, and its staff use it."},
+c:[["What is a product?","Anything that solves a problem for someone."],["User vs customer?","The user uses it. The customer pays for it. They can be different people."]]},
+
+{id:"pm-role",lv:1,t:"What does a PM do?",k:"Why and what, influence",
+s:"The stand gets busy. Sam squeezes lemons and Mia paints the signs. Pip doesn't do every job. Pip decides why the stand exists and what to make next, and keeps everyone pulling in the same direction.",
+p:"Pip as a ship captain holding the map while friends row.",
+b:"A product manager (PM) works out the right thing to build, and why. Engineers work out how to build it. Designers work out how it looks and how easy it is to use.",
+w:[["Product manager","Owns the why and the what: which problem to solve and what to build."],["Engineer","Builds the product. Owns the how."],["Designer","Shapes how the product looks and how easy it is to use."],["Influence without authority","PMs usually aren't anyone's boss. They lead with clear goals, reasons and data."]],
+h:"PM = why + what. Team = how.",
+g:{k:"pick",q:"Who does each job? Tap the right person.",b:["PM","Engineer","Designer"],it:[["Decide which problem to solve next",0],["Write the code for the order button",1],["Choose the colors and layout of the screen",2],["Explain to the team why this matters",0],["Fix a bug that crashes the app",1]],ex:"The PM picks the problem and explains why. Engineers build and fix. Designers shape the look and flow."},
+c:[["What does a PM own?","The why and the what: which problem to solve and what to build."],["Is a PM the boss of the engineers?","Usually not. PMs lead through clear goals, reasons and data."]]},
+
+{id:"pm-cousins",lv:1,t:"PM and its cousins",k:"Product owner, project manager, program manager, product ops",
+s:"Pip's stand becomes a small company and new helpers join. Riya keeps the team's weekly job list in order. Arjun makes sure the new cart arrives on time. Meera makes sure three stands don't bump into each other. Kabir keeps everyone's tools and notes tidy. Different jobs, all starting with P!",
+p:"four friends wearing name badges: Product Owner, Project Manager, Program Manager and Product Ops.",
+b:"The product manager decides what to build and why. The product owner keeps the team's to-do list in order. A project manager gets one project done on time. A program manager links many projects together. Product ops keeps tools and processes running smoothly.",
+w:[["Product owner","A Scrum role: keeps the team's backlog in order, so each sprint builds the most valuable things."],["Project manager","Gets one project, with a start and an end, delivered on time, on budget and in scope."],["Program manager","Coordinates many related projects and teams so they fit together."],["Product operations (Product Ops)","Helps PMs work better with tools, data, templates and processes like planning and feedback."],["Types of PM roles","Feature PM, growth PM, platform PM, technical PM, data PM, AI PM and more. Same skills, different focus."]],
+h:"PM picks, PO lists, project finishes, program connects.",
+g:{k:"pick",q:"Who is it?",b:["Product manager","Product owner","Project manager","Program manager"],it:[["Decides which problem the company should solve next, and why",0],["Orders the sprint backlog with the team every week",1],["Makes sure the new cart arrives by Friday and stays on budget",2],["Makes five teams' projects fit together for one big launch",3]],ex:"PM picks the problem. PO keeps the list. Project manager finishes one project. Program manager connects many."}},
+
+{id:"mindset",lv:1,t:"How a PM thinks",k:"Curiosity, ownership, first principles, resilience",
+s:"A rainstorm floods the park. Pip doesn't sulk or blame the weather. Pip asks why people buy lemonade at all, takes charge, and tries a covered stand the very next day. When the first roof leaks, Pip fixes it and keeps going.",
+p:"Pip in a raincoat, holding a magnifying glass in one hand and a hammer in the other.",
+b:"Great PMs start from the customer, stay curious, think clearly, own the result, act even when things are unclear, and bounce back from setbacks.",
+w:[["Customer-centricity","Starting every decision from the customer's needs."],["Curiosity","Always asking why, and wanting to learn more."],["Critical thinking","Checking facts and logic before believing something."],["First-principles thinking","Breaking a problem down to basic truths and building up from there, instead of copying others."],["Ownership","Treating the result as your job, even when things go wrong."],["Bias for action","Moving forward with small steps instead of waiting for perfect information."],["Handling ambiguity","Staying calm and making progress when things are unclear."],["Resilience","Bouncing back after a setback and trying again."]],
+h:"Ask why, own it, try it, bounce back.",
+g:{k:"mcq",q:"Sales drop and nobody knows why. What does a PM with ownership do?",o:["Wait until someone else figures it out","Blame the weather","Dig into the problem, make a plan and keep the team updated","Stop selling lemonade"],a:2,ex:"Owners don't wait or blame. They investigate, act and keep people informed."}},
+
+{id:"problem-first",lv:1,t:"Problem first!",k:"Problem statement, pain point, problem solving",
+s:"Sam shouts: let's add glitter to the lemonade! Pip asks: what problem does glitter solve? Nobody knows. Then Pip notices people walking away because the line is too long. Now that is a real problem.",
+p:"a long, grumpy line next to a jar of useless glitter.",
+b:"Fall in love with the problem, not with your idea. Find a real pain first, then choose a solution.",
+w:[["Problem statement","Who has the problem, what the pain is, and why it matters."],["Pain point","The annoying or hard part of someone's day."],["Solution","One way to fix a problem. There are usually many."],["Problem solving","Understand the problem, find the cause, try fixes, then check if they worked."]],
+h:"No pain, no product.",
+g:{k:"mcq",q:"Which one is a problem, not a solution?",o:["Build an app for ordering lemonade","Busy parents wait 10 minutes in line and leave before buying","Use bigger cups","Sell cookies too"],a:1,ex:"It says who (busy parents), the pain (a 10-minute wait) and why it matters (they leave). The other three are solutions."},
+c:[["What 3 things go in a problem statement?","Who has the problem, what the pain is, and why it matters."],["Problem or solution first?","Problem first. One problem can have many solutions."]]},
+
+{id:"four-risks",lv:1,t:"The 4 big risks",k:"Value, usability, feasibility, viability",
+s:"Pip dreams of a lemonade robot. Before building it, Pip asks four questions. Will kids want it? Can they use it? Can we build it? Can we afford it and still make money?",
+p:"Pip holding up four fingers, one for each question.",
+b:"Every idea can fail in four ways. Good PMs check all four early, before spending lots of time and money.",
+w:[["Value risk","Will people want it and choose it?"],["Usability risk","Can people figure out how to use it?"],["Feasibility risk","Can our team build it with the time, skills and tech we have?"],["Viability risk","Does it work for the business: money, legal rules, brand?"]],
+h:"Want it, use it, build it, pay for it.",
+g:{k:"pick",q:"Which risk is each worry about?",b:["Value","Usability","Feasibility","Viability"],it:[["Nobody actually wants a lemonade robot",0],["Kids can't tell which button pours the drink",1],["Our team has no idea how to build a robot",2],["Each robot costs more than we'll ever earn from it",3]],ex:"Want it = value. Use it = usability. Build it = feasibility. Pay for it = viability."},
+c:[["What are the 4 big product risks?","Value, usability, feasibility, viability."],["What does viability mean?","It works for the business: money, legal rules and brand."]]},
+
+{id:"users",lv:2,t:"Meet your users",k:"Personas, segments, empathy",
+s:"Pip meets Lily, 8, thirsty after soccer, with 10 coins in her pocket. Then Mr. Rao, a jogger who wants no sugar. Same stand, very different needs. Pip makes a little trading card for each of them.",
+p:"two trading cards: Lily with a soccer ball, Mr. Rao in running shoes.",
+b:"Users are not all the same. Group people by their needs, pick who you'll serve first, and keep a simple profile of them.",
+w:[["Persona","A made-up profile of a typical user, based on real research."],["Customer segmentation","Splitting customers into groups with similar needs or habits."],["Target user","The group you choose to serve first."],["Empathy","Seeing the world through the user's eyes."]],
+h:"Build for someone, not for everyone.",
+g:{k:"mcq",q:"Why not try to build for everyone at once?",o:["Because everyone wants the same thing","Different groups need different things, so trying to please all of them pleases none","Because it's against the rules","Because personas are only for designers"],a:1,ex:"Lily wants sweet and cheap. Mr. Rao wants no sugar. A drink for everyone fits neither of them. Pick a target first."},
+c:[["What is a persona?","A research-based profile of a typical user and their needs."],["What is a segment?","A group of users with similar needs or habits."]]},
+
+{id:"questions",lv:2,t:"Asking good questions",k:"User research, interviews, surveys, qual vs quant",
+s:"Pip asks friends: would you buy mango lemonade? Everyone says yes, to be nice. Nobody buys it. Next time Pip asks: what did you drink after your last game? Now the answers are true.",
+p:"friends nodding yes with their fingers crossed behind their backs.",
+b:"Ask about what people really did, not what they say they might do. And watch what they do, too.",
+w:[["User research","Learning about users' lives, needs and problems."],["User interview","A one-on-one talk to learn about someone's life and problems."],["Survey","The same questions sent to many people, to get numbers."],["Observation","Watching what people actually do, not just what they say."],["Qualitative","The why. Comes from stories, talks and watching people."],["Quantitative","The how many. Comes from numbers, data and surveys."],["Leading question","A question that pushes people toward the answer you want. Avoid it."]],
+h:"Past facts beat future promises.",
+g:{k:"pick",q:"Good question or bad question?",b:["Good","Bad"],it:[["Would you use an app for this?",1],["Tell me about the last time you got thirsty at the park.",0],["Don't you love our new flavor?",1],["What did you do about it?",0]],ex:"Good questions ask about real past events. Bad ones ask people to guess the future, or push them toward an answer."},
+c:[["What's the best kind of research question?","One about real past behavior, not a 'would you...' guess."],["Qualitative vs quantitative?","Qualitative = why (stories). Quantitative = how many (numbers)."]]},
+
+{id:"research-kit",lv:2,t:"Research detective kit",k:"Journey maps, empathy maps, diary studies, card sorting",
+s:"Pip wants to really understand Lily's day. Pip watches her at the park, gives her a little diary to fill in for two weeks, draws her whole day from home to soccer to lemonade, and lets her sort picture cards into piles to show how she thinks.",
+p:"a detective's bag spilling out a diary, a map and a stack of picture cards.",
+b:"Different research tools show different things. Mix them, then pull out the patterns.",
+w:[["Contextual inquiry","Watching and talking to users in their real place, like their home or office, while they do the task."],["Diary study","Users note their experiences over days or weeks, so you see real life over time."],["Card sorting","Users group topic cards into piles, showing how they expect things to be organized."],["Empathy map","A chart of what a user says, thinks, does and feels."],["Customer journey map","A picture of every step a customer goes through, with their feelings at each step."],["Research synthesis","Turning lots of notes into clear patterns and insights, often by grouping sticky notes (affinity mapping)."]],
+h:"Watch, write, map, sort, sum up.",
+g:{k:"pick",q:"Which tool fits?",b:["Diary study","Journey map","Card sorting","Empathy map"],it:[["See how kids feel about lemonade every day for two weeks",0],["Draw every step from 'I'm thirsty' to 'I finished my cup'",1],["Find out how kids would group the menu items",2],["Write down what Lily says, thinks, does and feels",3]],ex:"Diary = over time. Journey map = every step. Card sorting = how they group things. Empathy map = says, thinks, does, feels."}},
+
+{id:"jtbd",lv:2,t:"Jobs to be done",k:"JTBD, your real competitors",
+s:"Why do people really buy Pip's lemonade? Lily wants to cool down. Grandpa wants an excuse to chat with neighbors. They 'hire' the lemonade to do a job. A water fountain or an ice pop could do that job too!",
+p:"a lemonade cup wearing a tiny worker's hard hat.",
+b:"People don't want your product. They want a job done. Your real competition is anything else that does the same job.",
+w:[["Job to be done","The progress a person wants to make in a situation."],["Functional job","The practical task, like cooling down."],["Emotional or social job","How people want to feel or be seen, like feeling welcome."],["Famous example","A fast-food chain found many people bought morning milkshakes to make a long, boring drive more bearable."]],
+h:"People hire products to get a job done.",
+g:{k:"mcq",q:"Someone buys a drill. What's the job to be done?",o:["Owning a drill","A hole in the wall to hang a family photo","Buying something shiny","Helping the drill company"],a:1,ex:"Nobody wants a drill. They want the hole, and really the photo on the wall. A sticky hook could do that job too."},
+c:[["What is a job to be done?","The progress someone wants in a situation. They 'hire' a product for it."],["Who competes with lemonade for the 'cool down' job?","Anything that does the job: water, ice pops, shade."]]},
+
+{id:"always-listening",lv:2,t:"Always listening",k:"Continuous discovery, opportunity solution tree, voice of the customer",
+s:"Pip used to talk to customers once a year. Now Pip chats with a few kids every single week, writes every comment in one notebook, and calls kids who stopped coming to ask why. Pip draws a tree: the goal at the top, problems in the middle, ideas at the bottom.",
+p:"a tree with a gold star at the top, problem branches, and idea leaves.",
+b:"Don't do research once and stop. Talk to customers every week, keep all feedback in one place, and link every idea to a real problem.",
+w:[["Continuous discovery","Talking to customers every week, in small doses, instead of one big study."],["Opportunity solution tree","A tree linking one goal to customer problems (opportunities), then to ideas and tests. Made popular by Teresa Torres."],["Voice of the customer (VoC)","Collecting what customers say, in their own words, from every source."],["Feedback management","Gathering, tagging and acting on feedback from support, reviews, sales and surveys."],["Churn interview","Talking to customers who left, to learn why."]],
+h:"Talk every week. Goal, problem, idea, test.",
+g:{k:"order",q:"Build the opportunity solution tree from top to bottom.",it:["Goal: more kids come back","Opportunity: the line is too slow","Solution idea: a pre-order window","Test: try it for one Saturday"],ex:"Start from the goal, find real problems, then ideas, then small tests."}},
+
+{id:"test-first",lv:2,t:"Test before you build",k:"Assumption tests, fake door, concierge, Wizard of Oz",
+s:"Will kids pay for home delivery? Instead of buying a bike, Pip puts up a 'Delivery coming soon, tap here' sign to see who taps. Then Pip walks cups to a few houses by hand. For the 'robot order desk', a friend hides under the table and answers!",
+p:"a cardboard robot with a kid hiding inside, pretending to be the machine.",
+b:"Every idea rests on guesses. Test the riskiest guess first, cheaply, before building anything big.",
+w:[["Assumption testing","Listing what must be true for an idea to work, then testing the riskiest guess first."],["Fake door test","Showing a button or sign for something that doesn't exist yet, to see how many people try it."],["Concierge MVP","Doing the service by hand for a few customers, who know a person is doing it."],["Wizard of Oz test","It looks automatic to the customer, but a person is secretly doing the work behind the scenes."]],
+h:"Fake the door, carry the cup, hide the wizard.",
+g:{k:"pick",q:"Which test is it?",b:["Fake door","Concierge","Wizard of Oz"],it:[["A 'Get it delivered' button that just says 'Coming soon!' when tapped",0],["Pip personally walks lemonade to 5 houses, and they know it's Pip",1],["The 'robot' order desk is really a kid under the table",2]],ex:"Fake door measures interest. Concierge is openly done by hand. Wizard of Oz hides the person behind the curtain."}},
+
+{id:"market",lv:3,t:"Who else sells lemonade?",k:"Market research, TAM, SAM, SOM, competitors, SWOT",
+s:"A new stand opens next door, and it's cheaper! Pip makes a chart comparing price, taste and speed. Pip also counts how many thirsty people live in town, and how many Pip can really reach this summer.",
+p:"a big pizza: the whole pizza, the slice you can reach, and the bite you can eat today.",
+b:"Know how big the chance is and who else solves the same problem. Then be different in a way users actually care about.",
+w:[["Market research","Studying the market: its size, trends, customers and rivals."],["TAM","Total addressable market: everyone who could ever need it. The whole pizza."],["SAM","Serviceable available market: the part your product can serve. The slice."],["SOM","Serviceable obtainable market: the part you can realistically win soon. The bite."],["Competitive analysis","Comparing rivals on what users care about, like price, quality and speed."],["SWOT","Strengths, weaknesses, opportunities, threats."],["Differentiation","The reason someone picks you instead of the other stand."]],
+h:"Pizza, slice, bite = TAM, SAM, SOM.",
+g:{k:"pick",q:"Match each group to TAM, SAM or SOM.",b:["TAM","SAM","SOM"],it:[["Every thirsty person in the whole country",0],["Thirsty people in our town, where we can deliver",1],["The 200 people we can realistically win this summer",2]],ex:"Whole pizza (TAM), then the slice you can serve (SAM), then the bite you can win soon (SOM)."},
+c:[["TAM, SAM, SOM?","Whole pizza (everyone), slice (who you can serve), bite (who you can win soon)."],["What does SWOT stand for?","Strengths, weaknesses, opportunities, threats."]]},
+
+{id:"vision",lv:3,t:"Vision and the North Star",k:"Vision, mission, strategy, North Star metric",
+s:"Pip dreams: no kid in town stays thirsty after playing. That's the vision. The plan: put stands next to every park first, and skip the shopping mall. And Pip watches one number: cups enjoyed each week.",
+p:"a bright star over the town that every friend walks toward.",
+b:"Vision is where you're going. Strategy is your smart plan to get there, including what you won't do. The North Star metric is the one number that shows users getting real value.",
+w:[["Vision","The future you want to create."],["Mission","What you do every day to move toward the vision."],["Strategy","The path you choose, and the things you choose not to do."],["North Star metric","One number that captures the value users get. For a music app it could be time spent listening."],["Product principles","A few rules the team agrees to follow when deciding, like 'fast beats fancy'."]],
+h:"Dream, plan, one star to follow.",
+g:{k:"mcq",q:"Which is the best North Star metric for a food delivery app?",o:["Number of employees","Orders delivered on time each week","App downloads","Size of the office"],a:1,ex:"On-time orders show customers getting real value. Downloads can go up even when nobody is happy. That's a vanity metric."},
+c:[["Vision vs strategy?","Vision = where you're going. Strategy = how you'll get there, and what you won't do."],["What is a North Star metric?","The one number that best shows users getting real value."]]},
+
+{id:"canvases",lv:3,t:"Business plans on one page",k:"Business Model Canvas, Lean Canvas, value proposition, ICP",
+s:"Pip's uncle asks for a business plan. Pip doesn't write 50 pages. Pip fills one big sheet of boxes: who the customers are, what they get, how we reach them, what it costs and how we earn. A second sheet matches Lily's pains to how the lemonade helps.",
+p:"one big poster split into neat colored boxes, with a lemon drawn in the middle.",
+b:"Canvases fit a whole plan on one page, so it's easy to see, share and change.",
+w:[["Business Model Canvas","Nine boxes that describe a business: customers, value, channels, relationships, revenue, resources, activities, partners and costs. By Alexander Osterwalder."],["Lean Canvas","A startup version with boxes like problem, solution, key metrics and unfair advantage. By Ash Maurya."],["Value proposition canvas","Matches a customer's jobs, pains and gains to your product's pain relievers and gain creators."],["Value proposition","One clear promise of the value a customer gets, and why it beats the other options."],["Ideal customer profile (ICP)","The kind of customer, often a company, that gets the most value and is best for you to win."]],
+h:"Whole plan, one page.",
+g:{k:"mcq",q:"Which canvas matches a customer's pains and gains to what your product does?",o:["Business Model Canvas","Value proposition canvas","Lean Canvas","SWOT"],a:1,ex:"The value proposition canvas zooms in on one customer: their jobs, pains and gains, and how your product helps with each."}},
+
+{id:"strategy-maps",lv:3,t:"Big strategy maps",k:"Five Forces, moats, blue ocean, Ansoff, BCG",
+s:"Pip's company now sells lemonade, iced tea and cookies. Which ones should grow? Pip draws a few famous maps: what pushes on the business from outside, the ways to grow, and which products are stars. Pip also plans a moat so copycats can't easily steal customers.",
+p:"a castle-shaped lemonade stand with a moat of lemonade around it.",
+b:"Strategy maps help you see the forces around you, choose how to grow, and build advantages others can't copy.",
+w:[["Porter's Five Forces","Five pressures on a business: rivals, new entrants, substitutes, buyer power and supplier power. By Michael Porter."],["Moat","A lasting advantage that's hard to copy, like network effects, brand, switching costs or low costs."],["Blue ocean strategy","Creating a new space with no competition, instead of fighting in a crowded 'red ocean'."],["Ansoff matrix","Four ways to grow: sell more in today's market, a new product, a new market, or both new (diversification)."],["BCG matrix","Sorts products by market growth and market share: stars, cash cows, question marks and dogs."],["Product portfolio management","Deciding how to split time and money across all your products."]],
+h:"Five forces push, the moat protects, sail to the blue ocean.",
+g:{k:"pick",q:"Where does each product go in the BCG matrix?",b:["Star","Cash cow","Question mark","Dog"],it:[["Iced tea: a fast-growing market, and Pip sells the most",0],["Lemonade: the biggest seller in a market that has stopped growing",1],["Smoothies: a fast-growing market, but Pip barely sells any",2],["Hot soup in summer: small sales, and the market isn't growing",3]],ex:"High growth + high share = star. Low growth + high share = cash cow. High growth + low share = question mark. Low + low = dog."}},
+
+{id:"big-waves",lv:3,t:"Big waves of change",k:"Network effects, platforms, adoption curve, disruption",
+s:"Pip makes a flavor-swap app for kids. The more kids join, the more useful it gets! Soon other stands want to sell through it. At first only adventurous kids try it, and there's a gap before ordinary kids join. Meanwhile, a cheap juice box starts stealing customers from the bottom.",
+p:"a big wave carrying more and more surfers, with a gap in the middle.",
+b:"Some products get stronger as more people use them. New ideas spread in stages, and cheap, simple products can surprise the big ones.",
+w:[["Network effects","A product gets more valuable as more people use it, like a chat app."],["Platform strategy","Letting others build or sell on top of your product, so it grows beyond what you build alone."],["Technology adoption life cycle","New tech spreads through innovators, early adopters, early majority, late majority and laggards. The gap before the early majority is the 'chasm' (Geoffrey Moore)."],["Disruptive innovation","A simpler, cheaper product starts at the low end, improves, and takes over from the leaders (Clayton Christensen)."]],
+h:"More friends, more value. Cross the chasm. Watch the cheap one.",
+g:{k:"order",q:"Put the adoption groups in order, from first to last.",it:["Innovators","Early adopters","Early majority","Late majority","Laggards"],ex:"The hardest jump is from early adopters to the early majority: the chasm."}}
+);
+L.push(
+{id:"goals",lv:4,t:"Goals and scoreboards",k:"OKRs, KPIs, outcomes vs outputs",
+s:"Pip's goal: make the happiest stand on the street. How will we know? 4 out of 5 customers come back, and nobody waits more than 2 minutes. Painting 100 new signs doesn't count if nobody is happier.",
+p:"a scoreboard at a game that counts smiles, not signs.",
+b:"Good goals measure change for people (outcomes), not just the stuff you made (outputs).",
+w:[["OKR","An Objective (an inspiring goal) plus 2 to 5 Key Results (numbers that prove it)."],["KPI","Key performance indicator: an important number you keep watching."],["Output","What you built or shipped, like a new feature."],["Outcome","What changed because of it, like more people coming back."],["Vanity metric","A number that looks nice but doesn't help you decide anything."]],
+h:"Outcomes over outputs.",
+g:{k:"pick",q:"Outcome or output?",b:["Outcome","Output"],it:[["We launched a new menu",1],["Repeat customers went from 30% to 50%",0],["We shipped 12 features this quarter",1],["Average wait time dropped to 2 minutes",0]],ex:"Outputs are things you made. Outcomes are changes in what people do or feel. Aim for outcomes."},
+c:[["What is an OKR?","An Objective (inspiring goal) plus Key Results (measurable proof)."],["Output vs outcome?","Output = what you built. Outcome = what changed for people."]]},
+
+{id:"metric-trees",lv:4,t:"Measuring what matters",k:"Metric trees, leading vs lagging, guardrails",
+s:"Pip's big number is weekly sales. Pip draws a tree under it: sales = customers × cups each. Customers = people passing by × the % who stop. Pip watches this week's sign-ups to predict next month, and makes sure that serving faster doesn't make the lemonade taste worse.",
+p:"an upside-down tree with the big number at the top and smaller numbers on the branches.",
+b:"Break big goals into smaller numbers you can act on. Watch numbers that predict the future, and protect what must not break.",
+w:[["Metric tree","Breaking a top metric into the smaller numbers that drive it."],["Input vs output metrics","Inputs are things you can directly change, like stand hours or the menu. Outputs are results, like sales."],["Leading vs lagging indicators","Leading numbers predict the future, like sign-ups this week. Lagging numbers show results afterwards, like revenue this year."],["Guardrail metric","A number that must not get worse while you improve another, like complaints or app crashes."],["Counter metric","A paired number that catches bad side effects, like checking taste while speeding up service."]],
+h:"Big number on top, levers below, guardrails on the side.",
+g:{k:"pick",q:"Leading or lagging?",b:["Leading","Lagging"],it:[["Number of free tastes given out this week",0],["Total profit for last year",1],["New app sign-ups today",0],["Customers lost last quarter",1]],ex:"Leading numbers move first and warn you early. Lagging numbers confirm what already happened."}},
+
+{id:"pirate",lv:4,t:"Pirate metrics",k:"Funnels, AARRR, conversion, retention, churn",
+s:"100 kids walk by. 60 stop to look. Only 15 buy a cup. 10 come back the next day. 5 bring a friend. 3 buy the big jug. The biggest drop is between looking and buying, so Pip fixes that step first.",
+p:"a big funnel: lots of kids at the top, fewer at each step.",
+b:"Track each step of the user's journey to see where people drop off. Then fix the leakiest step.",
+w:[["Funnel","The steps users go through, and how many make it to each one."],["AARRR","Acquisition, Activation, Retention, Referral, Revenue. Nicknamed pirate metrics."],["Conversion rate","The % of people who move on to the next step."],["Retention","The % of people who come back."],["Churn","The % of people who stop using it."]],
+h:"Pirates say AARRR!",
+g:{k:"order",q:"Put the pirate metrics in order.",it:["Acquisition: they find you","Activation: a great first try","Retention: they come back","Referral: they tell friends","Revenue: they pay"],ex:"AARRR follows the user's journey, from finding you to paying you."},
+c:[["What does AARRR stand for?","Acquisition, Activation, Retention, Referral, Revenue."],["What is churn?","The share of users who stop using the product."]]},
+
+{id:"happy-users",lv:4,t:"Happy and sticky users",k:"HEART, DAU/MAU, NPS, CSAT, health score",
+s:"Pip wants to know if customers are happy, not just buying. Pip asks: from 0 to 10, would you tell a friend about us? How happy were you today? Pip counts how many kids come every day versus once a month, and how many tried the new straw.",
+p:"a mood meter on the stand, from a frowny face to a huge grin.",
+b:"Track how happy and engaged users are, not just how many there are.",
+w:[["HEART framework","Happiness, Engagement, Adoption, Retention, Task success: user-experience metrics from Google."],["DAU/MAU","Daily active users divided by monthly active users. Shows how often people come back."],["Engagement and stickiness","How often and how deeply people use the product."],["NPS (Net Promoter Score)","'How likely are you to recommend us, from 0 to 10?' The % of 9s and 10s minus the % of 0s to 6s."],["CSAT","Customer satisfaction score: 'How satisfied were you?', usually on a 1 to 5 scale."],["Customer health score","One combined score that predicts whether a customer will stay or leave."],["Feature adoption","The % of users who use a feature."]],
+h:"HEART beats, friends recommend, kids come daily.",
+g:{k:"mcq",q:"10 kids answer the NPS question. 6 say 9 or 10, 2 say 7 or 8, and 2 say 6 or lower. What's the NPS?",o:["+60","+40","+80","−20"],a:1,ex:"Promoters are 60% and detractors are 20%. 60 − 20 = +40. The 7s and 8s don't count either way."}},
+
+{id:"data-detective",lv:4,t:"Data detective",k:"SQL, event tracking, dashboards, cohorts",
+s:"Pip's app records every tap: 'opened menu', 'picked flavor', 'paid'. Pip first writes a list of what to record. Then Pip asks the database questions in a special language, builds a dashboard, and compares kids who joined in May with kids who joined in June.",
+p:"Pip with a magnifying glass, studying a giant spreadsheet.",
+b:"PMs find their own answers in data instead of waiting for someone else.",
+w:[["SQL","A language for asking databases questions, like 'how many cups sold last week?'"],["Event tracking (instrumentation)","Recording user actions in the product as named events, like 'cup_ordered'."],["Tracking plan","The list of events and details to record, with clear names, agreed before building."],["Analytics tools","Tools that turn events into charts, funnels and retention curves, like Mixpanel or Amplitude."],["Dashboard","A screen of key charts and numbers that you check regularly."],["Excel and Google Sheets","Spreadsheets for quick maths, lists and small models. Every PM uses them."],["Cohort analysis","Comparing groups of users who started at the same time, to see how each group behaves."]],
+h:"Plan it, track it, ask it, chart it.",
+g:{k:"order",q:"Put the data steps in order.",it:["Write a tracking plan","Add event tracking to the app","Ask questions with SQL","Show the answers on a dashboard"],ex:"Plan what to track, track it, ask questions, then share the answers."}},
+
+{id:"number-drop",lv:4,t:"Why did the number drop?",k:"Root cause, five whys, segmenting, attribution, forecasting",
+s:"Monday's sales drop by 30%! Pip doesn't panic. Is it every stand or one? All kids or new kids? Was it a holiday? Pip asks 'why?' five times and finds the real cause: a broken cooler. Pip also checks which poster brought the most kids, and predicts next week's sales.",
+p:"Pip pulling a rope with five 'Why?' knots, with a broken cooler at the end.",
+b:"When a number changes, check the data, split it into groups, look for outside causes, and keep asking why until you hit the real cause.",
+w:[["Root-cause analysis","Finding the deepest reason a problem happened, not just the first symptom."],["Five whys","Asking 'why?' about five times in a row to reach the root cause."],["Segmenting the data","Splitting a number by group, like platform, city, or new vs old users, to see where the change really is."],["Seasonality","Regular ups and downs, like holidays or summer, that aren't real problems."],["Attribution","Working out which channel or action gets the credit for a result."],["Forecasting","Predicting future numbers from past patterns."]],
+h:"Check it, split it, check the calendar, ask why five times.",
+g:{k:"order",q:"A key number dropped. Put the steps in a smart order.",it:["Check the data is correct","Split it by group, like platform and city","Look for outside causes, like holidays","Ask why until you find the root cause"],ex:"First rule out broken tracking, then narrow down where it dropped, then find out why."}},
+
+{id:"prioritize",lv:5,t:"Too many ideas!",k:"Prioritization, RICE, ICE, MoSCoW",
+s:"Friends shout ideas: straws! cookies! a website! a lemonade fountain! music! Pip can't do them all. For each idea, Pip asks two things: how much will it help, and how hard is it?",
+p:"a see-saw with 'help' on one side and 'effort' on the other.",
+b:"There are always more ideas than time. Rank them by value versus effort, and kindly say 'not now' to the rest.",
+w:[["Impact vs effort","Quick wins (big help, small effort), big bets (big help, big effort), fill-ins (small, small), money pits (small help, big effort)."],["RICE","Score = Reach × Impact × Confidence ÷ Effort."],["ICE","Score = Impact × Confidence × Ease. A quicker cousin of RICE."],["MoSCoW","Must have, Should have, Could have, Won't have (this time)."],["Backlog","The ranked list of things the team could work on."]],
+h:"Big help, small effort: do it first.",
+g:{k:"pick",q:"Sort each idea.",b:["Quick win","Big bet","Money pit"],it:[["A 'Super cold!' sign: helps a lot, takes 5 minutes",0],["A delivery bike service: helps a lot, takes months",1],["Gold-plated cups: barely helps, costs a fortune",2],["Move the cups next to the jug so pouring is faster",0]],ex:"Do quick wins first, plan big bets carefully, and stay away from money pits."},
+c:[["What does RICE stand for?","Reach × Impact × Confidence ÷ Effort."],["What does MoSCoW stand for?","Must, Should, Could, Won't (this time)."]]},
+
+{id:"more-choosing",lv:5,t:"More ways to choose",k:"Kano, cost of delay, weighted scoring, Eisenhower",
+s:"Pip's list keeps growing, so Pip learns new ways to pick. Some things kids simply expect, like a clean cup. Some make kids happier the more you add, like colder lemonade. Some are surprise delights, like a free sticker. Pip also asks: how much do we lose for every week we wait?",
+p:"three cups in a row: a plain clean cup, an extra-cold cup, and a cup with a surprise sticker.",
+b:"Different tools fit different choices. Use them to explain your choice, not to replace your thinking.",
+w:[["Kano model","Sorts features into basics (expected), performance (more is better) and delighters (pleasant surprises)."],["Weighted scoring","Score ideas on several criteria, each with a weight, then add up the totals."],["Cost of delay","How much value you lose for every week something isn't shipped."],["Opportunity scoring","Find needs that matter a lot to customers but are badly served today."],["Value vs complexity","A 2×2 like impact vs effort: high value, low complexity goes first."],["Buy a feature","A game where stakeholders get pretend money to spend on the features they want most."],["Eisenhower matrix","Urgent vs important: do it, schedule it, delegate it, or drop it."]],
+h:"Expected, more-is-better, wow!",
+g:{k:"pick",q:"Which Kano type is it?",b:["Basic","Performance","Delighter"],it:[["A clean cup",0],["Colder lemonade: the colder, the happier",1],["A surprise sticker with every cup",2],["Faster service: the faster, the better",1]],ex:"Basics are expected, and you only notice when they're missing. Performance: more is better. Delighters are happy surprises."}},
+
+{id:"mvp",lv:5,t:"Start small: the MVP",k:"MVP, prototype, hypothesis",
+s:"Pip wants a lemonade truck. That would take a whole year. So first: one table, one jug, ten cups. Kids buy it! Then a push cart, then a bike stand, then the truck. Every step works on its own.",
+p:"a skateboard turning into a scooter, then a bike, then a car.",
+b:"Build the smallest thing that solves the problem and teaches you something. Then grow it step by step.",
+w:[["MVP","Minimum viable product: the smallest version that gives real value and helps you learn."],["Prototype","A quick model or fake version used to test an idea."],["Hypothesis","Your guess, written so it can be proven wrong: 'We believe kids will pay 10 coins a cup.'"],["Iteration","Making it better in small steps."]],
+h:"Skateboard before car.",
+g:{k:"order",q:"Put Pip's steps in the right order. Tap them one by one.",it:["Table with one jug","Push cart","Bike stand","Lemonade truck"],ex:"Each step is usable on its own and teaches Pip what to build next."},
+c:[["What is an MVP?","The smallest version that gives real value and helps you learn."],["Why skateboard before car?","Every step is usable, and each one teaches you what to build next."]]},
+
+{id:"roadmap",lv:5,t:"The roadmap",k:"Now, Next, Later, release and capacity planning",
+s:"Friends keep asking: what's next? Pip draws three boxes: Now (faster pouring), Next (cookies), Later (delivery). Pip checks how much the team can really do, and picks what goes in each release. Then it rains for a week, and Pip moves things around. That's okay.",
+p:"a treasure map with three islands named Now, Next and Later.",
+b:"A roadmap shows which problems you plan to solve, in what order, and why. It's a plan that changes as you learn, not a promise carved in stone.",
+w:[["Roadmap","A shared plan of what's coming and why."],["Now, Next, Later","A simple roadmap that groups work by timing, without exact dates."],["Theme","A group of work aimed at one goal or problem."],["Stakeholder","Anyone who cares about or affects the product."],["Release planning","Deciding which features ship in which release, and when."],["Capacity planning","Working out how much work the team can really take on."]],
+h:"Now, Next, Later. Plans can change.",
+g:{k:"mcq",q:"A storm means no customers for a week. What should Pip do with the roadmap?",o:["Never change it, it's a promise","Throw it away","Update it with what was learned, and tell everyone why","Hide it from the team"],a:2,ex:"Roadmaps change when the world changes. The PM's job is to update it and explain why, so nobody is surprised."},
+c:[["Is a roadmap a promise?","No. It's a plan that changes as you learn, and you explain the changes."],["What is a Now, Next, Later roadmap?","A simple roadmap that groups work by timing without exact dates."]]},
+
+{id:"write-it",lv:5,t:"Writing it down",k:"PRD, epics, user stories, acceptance criteria, Definition of Done",
+s:"Sam keeps buying the wrong cups. So Pip writes a note: As a little kid, I want a small cup, so that I can finish it all. Done means: it fits a small hand and holds 150 ml. Pip lays all the notes out along a kid's visit, from arriving to leaving.",
+p:"sticky notes on the fridge in a long row, each with a clear checklist.",
+b:"Write down the problem, who it's for and what 'done' looks like, so the whole team builds the same thing.",
+w:[["PRD","Product requirements document: the problem, users, goals, scope, requirements and how you'll measure success."],["Epics and features","An epic is a big chunk of work, split into features and then into user stories."],["User story","As a (user), I want (something), so that (reason)."],["Acceptance criteria","The checklist for one story being 'done', often written as Given, When, Then."],["Definition of Done","A team-wide checklist every piece of work must meet, like 'tested' and 'reviewed'."],["Use case","A step-by-step description of how a user reaches a goal with the product."],["User story mapping","Laying stories out along the user's journey to plan what goes in each release. By Jeff Patton."],["Scope","What's in, and just as important, what's out."]],
+h:"As a… I want… so that…",
+g:{k:"order",q:"Build the user story in the right order.",it:["As a little kid,","I want a small cup,","so that I can finish it all."],ex:"Who, what, why. The 'so that' part keeps everyone focused on the reason."},
+c:[["What's the user story format?","As a (user), I want (something), so that (reason)."],["What are acceptance criteria?","The checklist that defines 'done', often Given, When, Then."]]},
+
+{id:"agile",lv:6,t:"Team sports: Agile",k:"Scrum, sprints, stand-ups, reviews, retros",
+s:"Pip's team works in one-week rounds. Monday: pick the top jobs from the list and set a goal. Every morning: a 10-minute huddle. Friday: show what they made to Grandpa, then talk about how to work better next week.",
+p:"a sports team in a quick huddle before every round.",
+b:"Teams build in short rounds, show their work often and keep improving how they work, instead of following one giant plan.",
+w:[["Agile","Working in small steps and adjusting based on feedback."],["Scrum","A popular Agile framework with a product owner, a Scrum master and developers, working in sprints."],["Sprint","A short, fixed round of work, often 1 to 4 weeks. Two weeks is common."],["Sprint planning","Choosing the sprint goal and the work for the next sprint."],["Stand-up","A quick daily check-in: what I did, what I'll do next, what's blocking me."],["Sprint review","Showing what was built to stakeholders and getting feedback."],["Retrospective","A talk about how to work better next round."],["Product backlog","The ranked to-do list. The product owner keeps it in order."]],
+h:"Plan, huddle, show, improve. Repeat.",
+g:{k:"order",q:"Put one sprint in order.",it:["Sprint planning","Daily stand-ups","Sprint review (demo)","Retrospective"],ex:"Plan the work, check in daily, show what you built, then improve how you work."},
+c:[["What is a sprint?","A short, fixed round of work, often 2 weeks."],["What happens in a retrospective?","The team discusses how to work better next sprint."]]},
+
+{id:"boards",lv:6,t:"Boards, points and trains",k:"Kanban, refinement, story points, velocity, SAFe",
+s:"Pip's team puts every job on a sticky note in three columns: To do, Doing, Done. No more than 3 notes in Doing! Each week they tidy up the list, give each job a size in points, and count how many points they finish. Bigger companies run many teams together, like trains on a timetable.",
+p:"a big board with sticky notes sliding from To do to Done, and a toy train rolling past.",
+b:"Teams track work on boards, size it, learn their speed, and plan bigger work across many teams.",
+w:[["Kanban","A board with columns like To do, Doing and Done, and a limit on work in progress, so work keeps flowing."],["Backlog refinement","Regularly clarifying, splitting and sizing upcoming backlog items."],["Story points","A relative size for work, often 1, 2, 3, 5 or 8. Bigger means more effort or more uncertainty."],["Velocity","How many story points a team usually finishes per sprint."],["SAFe","Scaled Agile Framework: a way to run Agile across many teams at once."],["Release train","Many teams planning and shipping together on a fixed schedule, like trains on a timetable."]],
+h:"Stickies flow, points size, velocity counts.",
+g:{k:"mcq",q:"A team finished 18, 22 and 20 points in its last three sprints. What's a sensible plan for next sprint?",o:["About 20 points","60 points","5 points","Whatever the boss wants"],a:0,ex:"Velocity is the average: (18 + 22 + 20) ÷ 3 = 20. Plan around what the team really does."}},
+
+{id:"ways-to-work",lv:6,t:"Other ways to work",k:"Waterfall, SDLC, dual-track Agile, Shape Up, change management",
+s:"Pip's cousin builds stands the old way: plan everything, then build, then test, all in order. Pip runs two tracks at once: one group learns what to build next while another builds. A friend's company works in six-week bets, with a rest after each one.",
+p:"a waterfall on one side and two train tracks running side by side on the other.",
+b:"There's more than one way to build. Pick the process that fits the risk and the team.",
+w:[["Waterfall","Plan everything up front, then do each phase in order: requirements, design, build, test, release."],["SDLC","Software development life cycle: plan, design, build, test, release, maintain."],["Dual-track Agile","A discovery track (what to build) runs beside a delivery track (building it)."],["Shape Up","Basecamp's method: shaped six-week projects with a fixed time budget, then a two-week cool-down."],["Change management","Helping people adjust to a change through planning, training and communication."]],
+h:"Waterfall falls in order. Two tracks run side by side.",
+g:{k:"order",q:"Put the waterfall steps in order.",it:["Requirements","Design","Build","Test","Release"],ex:"Waterfall moves step by step. It's clear, but slow to change."}},
+
+{id:"bumps",lv:6,t:"Bumps in the road",k:"Dependencies, risks, QA, bug triage, incidents, postmortems",
+s:"Pip's app is almost ready, but it needs the payment team to finish first. Pip lists what could go wrong. Testers try to break the app, and bugs get sorted by how bad they are. Then on Saturday, payments stop working! The team fixes it fast, tells customers, and later writes down what they learned, without blaming anyone.",
+p:"a bumpy road with a 'Bug!' sign, a 'Wait for payments' sign, and a fire truck racing along.",
+b:"Things will go wrong. Spot risks early, test well, handle emergencies calmly, and learn from them.",
+w:[["Dependency","Work that must wait for another team or task to finish first."],["Risk management","Spotting what could go wrong early, and planning what to do about it."],["QA and testing","Quality assurance: testing to find bugs before users do."],["Bug triage","Sorting bugs by how severe and how urgent they are, to decide what to fix first."],["Incident management","A clear process when something breaks: detect, respond, fix and tell people."],["Postmortem","A blameless review after an incident: what happened, why, and how to stop it happening again."]],
+h:"Spot it, test it, sort it, fix it, learn from it.",
+g:{k:"pick",q:"Fix it now, or fix it later?",b:["Fix now","Fix later"],it:[["Nobody can pay in the app",0],["A button is 2 pixels off-center",1],["Some customers can see other people's orders",0],["A typo on the About page",1]],ex:"Bugs that block key actions or leak private data come first. Cosmetic bugs can wait."}},
+
+{id:"pencil",lv:7,t:"Pencil before paint",k:"Design thinking, UX, wireframes, usability tests",
+s:"Mia sketches the new menu sign in pencil first. Kids look at it and squint. Too many words! She fixes the sketch, then paints the real sign. Fixing a pencil sketch is cheap. Fixing wet paint is not.",
+p:"a pencil sketch, then a colored drawing, then a real painted sign.",
+b:"Test ideas as cheap sketches with real users before you build the expensive version.",
+w:[["Design thinking","Empathize, define, ideate, prototype, test: a people-first way to solve problems."],["UX","User experience: how easy and pleasant something is to use."],["Wireframe","A rough black-and-white sketch of the layout."],["Mockup","A detailed picture of how it will look."],["Prototype","A clickable fake that people can try."],["Usability test","Watching real users try it. Testing with about 5 people finds many of the biggest problems."]],
+h:"Pencil before paint.",
+g:{k:"order",q:"Put these in order, from cheapest to change to most expensive.",it:["Wireframe","Mockup","Clickable prototype","Real built product"],ex:"The earlier you find a problem, the cheaper it is to fix."},
+c:[["Wireframe vs mockup?","Wireframe = rough layout sketch. Mockup = detailed visual design."],["What is a usability test?","Watching real users try your design to see where they struggle."]]},
+
+{id:"easy-to-use",lv:7,t:"Making it easy to use",k:"Heuristics, information architecture, UX writing, design systems",
+s:"Kids get lost in Pip's app menu. Mia checks it against well-known design rules, moves things to where kids expect them, makes buttons wiggle when tapped, and rewrites 'Error 402' as 'Oops, payment didn't go through. Try again?' She also builds a box of reusable buttons.",
+p:"a tidy toolbox of matching buttons, labels and colors.",
+b:"Good UX follows proven rules, organizes things clearly, responds well, uses friendly words and stays consistent.",
+w:[["UX principles","Basic rules like clarity, consistency, feedback and forgiving mistakes."],["Usability heuristics","Jakob Nielsen's 10 rules of thumb for usable design, like 'show system status' and 'prevent errors'."],["Information architecture","How content is organized and labeled so people can find things."],["Interaction design","How the product responds when people tap, swipe or type."],["UX writing","The words in the product: buttons, messages and errors. Also called content design."],["Design critique","A team session giving structured feedback on designs, measured against the goals."],["Design system","A shared library of reusable components, colors and rules that keeps the product consistent."]],
+h:"Clear, organized, responsive, friendly, consistent.",
+g:{k:"mcq",q:"Which error message is the best UX writing?",o:["Error 402","Transaction failed: code PX-9","Payment didn't go through. Check your card and try again.","You did something wrong"],a:2,ex:"Say what happened in plain words, and what to do next. Never blame the user."}},
+
+{id:"for-everyone",lv:7,t:"For everyone, everywhere",k:"Accessibility, WCAG, inclusive design, localization",
+s:"Pip wants every kid to enjoy the app. Pip adds big text, screen-reader labels and strong colors for kids who see differently. The app speaks Hindi and Tamil too, and shows prices in rupees. The code was built so adding a new language is easy.",
+p:"a stand with a ramp, big signs, and menus in three languages.",
+b:"Design for all kinds of people and places from the start. It's the right thing to do, and it grows your market.",
+w:[["Accessibility","Making products usable for people with disabilities, with things like screen readers, color contrast and captions."],["WCAG","Web Content Accessibility Guidelines from the W3C, with levels A, AA and AAA."],["Inclusive design","Designing for many kinds of people from the start: ages, abilities, languages and devices."],["Localization","Adapting the product for a place: language, currency, dates and culture."],["Internationalization","Building the product so it can be localized easily later."]],
+h:"Every kid, every language.",
+g:{k:"pick",q:"Localization or internationalization?",b:["Localization","Internationalization"],it:[["Translating the menu into Tamil",0],["Building the app so its text isn't stuck in one language",1],["Showing prices in rupees for India",0],["Making layouts stretch for longer words",1]],ex:"Internationalization prepares the code. Localization adapts it for each place."}},
+
+{id:"tech",lv:7,t:"Tech talk for PMs",k:"Front end, back end, API, database, tech debt",
+s:"Pip's stand now takes phone orders. The menu kids tap is the front. The kitchen where drinks get made is the back. The notebook of orders is the database. The helper who carries orders between them is the API.",
+p:"a restaurant: a menu, a waiter, a kitchen and an order notebook.",
+b:"You don't need to code, but you do need to know the parts, so you can talk well with engineers and spot trade-offs.",
+w:[["Front end","What users see and tap."],["Back end","The hidden kitchen that does the work."],["Database","Where information is saved."],["API","A messenger that lets two systems talk, like a waiter."],["Tech debt","Shortcuts taken now that make future work slower, like a messy kitchen."]],
+h:"Menu, waiter, kitchen, notebook.",
+g:{k:"pick",q:"Which part is it?",b:["Front end","API","Back end","Database"],it:[["The order button on the screen",0],["The messenger that carries the order to the kitchen",1],["The kitchen that makes the drink",2],["The notebook that saves every order",3]],ex:"Menu = front end, waiter = API, kitchen = back end, notebook = database."},
+c:[["What is an API?","A messenger that lets two systems talk to each other, like a waiter."],["What is tech debt?","Shortcuts taken now that make future changes slower."]]},
+
+{id:"inside-machine",lv:7,t:"Inside the machine",k:"Cloud, system design, microservices, webhooks, login",
+s:"Pip's app now runs on rented computers far away. It's made of small helpers: one takes orders, one takes payments, one sends texts. When a payment finishes, the payment helper instantly pings the order helper. Kids log in with a code sent to their phone, and every order flows into a big data store for reports.",
+p:"a factory of little robots, each doing one job and passing notes to the next.",
+b:"Know the big building blocks, so you understand the trade-offs engineers talk about.",
+w:[["Cloud","Renting computing power and storage from providers like AWS, Azure or Google Cloud instead of owning servers."],["System design","Planning how the parts of a system fit together to work fast and reliably for many users."],["Microservices","Building an app as many small services that each do one job and talk through APIs."],["Integrations and webhooks","Connecting with other products. A webhook is an automatic message one system sends another when something happens."],["Authentication","Proving who you are, like with a password or OTP. Authorization is what you're allowed to do."],["Data pipelines and warehouses","Pipes that move data from the app into a big store built for analysis."]],
+h:"Rented computers, little helpers, instant pings, safe login.",
+g:{k:"pick",q:"Which part is it?",b:["Cloud","Microservice","Webhook","Authentication"],it:[["Renting servers from a big provider",0],["A small service that only handles payments",1],["An instant 'payment done!' message sent to the order system",2],["Logging in with an OTP code",3]],ex:"Cloud = rented computers. Microservice = a small, single-job service. Webhook = an automatic ping. Authentication = proving who you are."}},
+
+{id:"ship-safe",lv:7,t:"Shipping safely",k:"CI/CD, feature flags, monitoring, latency, scale, security",
+s:"Pip's team releases small updates every day. Robots test every change automatically. New features hide behind on/off switches. Screens show if the app gets slow or breaks. When 10,000 kids order at once, the app keeps up. And phone app updates wait for app store review.",
+p:"a control room with big switches, green lights and a speedometer.",
+b:"Ship small changes often and safely, watch the system's health, and plan for growth and security.",
+w:[["CI/CD","Continuous integration and delivery: automatically testing and releasing code changes often."],["Feature flags","On/off switches that turn features on for some users without a new release."],["App store release process","Phone app updates go through Apple or Google review, and users update at their own pace."],["Monitoring and observability","Dashboards, logs and alerts that show whether the system is healthy, and help explain why when it isn't."],["Performance and latency","How fast the product responds. Latency is the delay between a tap and the response."],["Scalability","Handling many more users without breaking or slowing down."],["Security basics","Protecting data and systems with encryption, access control, updates and strong passwords."]],
+h:"Small, switched, watched, fast, strong, safe.",
+g:{k:"mcq",q:"A new feature has a bug in production. What lets you turn it off instantly, without a new release?",o:["A feature flag","A retrospective","A PRD","Waiting for the app store"],a:0,ex:"Feature flags are on/off switches. Flip it off, fix the bug, flip it back on."}}
+);
+L.push(
+{id:"launch",lv:8,t:"Launch day",k:"Go-to-market, beta, rollout, launch tiers",
+s:"Strawberry lemonade is ready! First Pip lets 10 friends try it: that's a beta. Then Pip makes posters, tells the soccer team, and teaches every helper what to say about it. A new straw only gets a small note, but strawberry gets a big party.",
+p:"a ribbon-cutting with balloons, right after a small test party.",
+b:"Building it is only half the job. Plan who it's for, what you'll say, where you'll say it, and how to roll it out safely.",
+w:[["Go-to-market (GTM)","The launch plan: audience, message, channels, timing and price."],["Beta","An early test with a small group."],["Phased rollout","Releasing to a few users first, then more as it proves safe."],["Positioning","Who it's for and why it's different."],["Messaging","The words that explain the value, adjusted for each audience."],["Launch tiers","Sizing the launch effort to its importance: Tier 1 is a big splash, Tier 3 is a quiet update."],["Launch readiness","Support, sales, help pages and monitoring are all ready."]],
+h:"Small test, then big party.",
+g:{k:"mcq",q:"What's the safest way to launch a big change to millions of users?",o:["Release it to everyone at once on a Friday night","Release to a small group first, watch the numbers, then grow","Launch it without telling anyone","Skip testing to save time"],a:1,ex:"A phased rollout lets you catch problems while only a few people are affected."},
+c:[["What is a go-to-market plan?","How you launch: audience, message, channels, timing and price."],["What is a phased rollout?","Releasing to a small group first, then more people as it proves safe."]]},
+
+{id:"sales-marketing",lv:8,t:"Helping sales and marketing",k:"Product marketing, sales enablement, battlecards, channels, ASO",
+s:"Pip's company now sells lemonade to schools too. A marketing friend crafts the story. Pip trains the sales kids with demos and a one-page cheat sheet against the rival brand. Together they choose where to reach schools, polish the app store page, and a helper checks in to make sure every school is happy.",
+p:"Pip handing a team of sales kids a cheat sheet and a megaphone.",
+b:"A great product still needs the right story, the right channels and a trained team to win and keep customers.",
+w:[["Product marketing (PMM)","Positions the product, crafts the messaging and runs launches, working closely with the PM."],["Sales enablement","Giving the sales team training, demos and documents so they can sell well."],["Buyer persona","The person who decides to buy, who is often not the user. Here it's the principal, not the kids."],["Competitive battlecard","A one-page sheet for sales comparing you with one rival, with answers to common objections."],["Channel strategy","Choosing where to reach customers: ads, stores, partners, social media or a sales team."],["App store optimization (ASO)","Improving your app store page so more people find and download the app."],["Customer success","A team that helps customers get value, so they stay and buy more."]],
+h:"Tell it, train it, reach it, keep it.",
+g:{k:"pick",q:"In the school deal, who's the buyer and who's the user?",b:["Buyer","User"],it:[["The school principal who signs the order",0],["The kids who drink the lemonade",1],["The finance officer who approves the budget",0],["The teacher who hands out cups in class",1]],ex:"In B2B, buyers and users are often different people with different needs. Win both."}},
+
+{id:"ab-test",lv:8,t:"Testing ideas",k:"A/B tests, control, variant, significance",
+s:"Pink cups or yellow cups? Pip doesn't guess. Half the customers get yellow and half get pink, picked at random, for a whole week. Then Pip counts which group bought more.",
+p:"two identical stands, where only the cup color is different.",
+b:"Test one change at a time, split people at random, and wait for enough people, so the numbers tell the truth.",
+w:[["A/B test","Comparing two versions using randomly split groups."],["Control","The old version, A."],["Variant","The new version, B."],["Statistical significance","Confidence that the difference is real and not just luck."],["Sample size","How many people you need for a fair answer."],["Multivariate testing","Testing several changes at once, in different combinations, to find the best mix. Needs lots of users."]],
+h:"One change, random split, wait long enough.",
+g:{k:"pick",q:"True or false?",b:["True","False"],it:[["Change the cup color and the price in the same A/B test to save time",1],["Groups should be split at random",0],["3 kids liked pink, so pink wins",1],["The old version is called the control",0]],ex:"Change one thing, split at random and get enough people. Otherwise you can't tell what caused the result."},
+c:[["Control vs variant?","Control = the old version (A). Variant = the new version (B)."],["Why split groups at random?","So the only real difference between the groups is the change you're testing."]]},
+
+{id:"bml",lv:8,t:"Build, measure, learn",k:"Lean Startup, iterate, pivot, feedback loops",
+s:"Pip builds a fast lane for kids with exact coins. Pip measures: waits drop, but grown-ups get grumpy. Pip learns, tweaks the idea and tries again. Round and round, a little better each time.",
+p:"a merry-go-round with three horses named Build, Measure and Learn.",
+b:"Product work is a loop. Ship, check the results and listen to feedback, then decide: keep it, change it or stop it.",
+w:[["Lean Startup","A method by Eric Ries: build small, measure, learn fast, and avoid building what nobody wants."],["Build, Measure, Learn","The learning loop at the heart of Lean Startup."],["Iterate","Improve in small cycles."],["Pivot","Change direction when the evidence says the current path won't work."],["Feedback loop","Regular ways to hear from users: interviews, reviews, support tickets and data."],["Sunsetting","Removing a feature that isn't worth keeping."]],
+h:"Build, measure, learn. Spin again.",
+g:{k:"order",q:"Put the loop in order.",it:["Build a small version","Measure what users do","Learn what it means","Decide: keep, change or stop"],ex:"Then the loop starts again with the next small build."},
+c:[["What is a pivot?","Changing direction when evidence shows the current path won't work."],["What's the Lean loop?","Build, then Measure, then Learn, and repeat."]]},
+
+{id:"after-launch",lv:8,t:"After the launch",k:"Post-launch review, feedback loops, health reviews, deprecation",
+s:"Two weeks after strawberry lemonade launches, Pip checks: did we hit our goals? How many kids tried it and kept buying it? What are support messages saying? Every month, Pip gives the whole app a check-up. And Pip finally retires the pineapple flavor nobody buys, with a kind goodbye note.",
+p:"a doctor giving the lemonade stand a check-up, with a stethoscope on the cooler.",
+b:"Launch is the start, not the end. Check results, listen, keep improving, and retire what doesn't work.",
+w:[["Post-launch review","Checking results against goals after launch, and writing down what you learned."],["Feature adoption tracking","Watching how many users find a new feature and keep using it."],["Customer feedback loop","A repeating cycle: collect feedback, act on it, and tell customers what changed."],["Support ticket analysis","Grouping support requests to find the biggest problems."],["Product health review","A regular check of key metrics, bugs, speed and feedback."],["Continuous improvement","Making small improvements all the time instead of waiting for big redesigns."],["Feature deprecation","Retiring a feature carefully: warn users, offer alternatives, then remove it."]],
+h:"Check up, listen up, clean up.",
+g:{k:"order",q:"Retire the pineapple flavor the kind way.",it:["Check the data: who still buys it?","Warn customers early","Suggest a flavor they might like instead","Remove it on the announced date"],ex:"Deprecation is about trust. No surprises."}},
+
+{id:"growth-engines",lv:9,t:"Growth engines",k:"Product-led growth, sales-led growth, growth loops, virality, SEO",
+s:"Kids try Pip's app for free and love it, so they bring friends, who bring more friends. For schools, a sales team visits. When teachers in one school use the free app a lot, a salesperson calls the principal. Pip also writes helpful lemonade recipes online, so people find the app on search engines.",
+p:"a loop-the-loop slide where every kid who slides down brings a friend back up.",
+b:"Choose how your product grows: through the product itself, through a sales team, or through loops that feed themselves.",
+w:[["Product-led growth (PLG)","The product itself drives sign-ups, upgrades and growth, often with a free plan or trial."],["Sales-led growth (SLG)","A sales team drives growth through calls, demos and contracts."],["Product-led sales (PLS)","Sales reaches out to accounts that already use the product a lot."],["Growth loop","A cycle where users bring in new users, like sharing that brings sign-ups that bring more sharing."],["Referrals and virality","Users inviting others. The viral factor is how many new users each user brings."],["SEO","Search engine optimization: getting found on Google and other search engines."]],
+h:"Loops beat funnels: every user brings the next.",
+g:{k:"pick",q:"Which growth engine is it?",b:["Product-led","Sales-led","Product-led sales"],it:[["Kids sign up for free in the app and upgrade on their own",0],["A salesperson visits a school district to sign a big deal",1],["A school's teachers love the free app, so sales calls the principal",2]],ex:"PLG: the product sells itself. SLG: people sell it. PLS: the product finds the lead, and sales closes the deal."}},
+
+{id:"habits",lv:9,t:"First tries and habits",k:"Onboarding, activation, hook model, notifications, gamification",
+s:"New kids open Pip's app and feel lost. Pip adds three quick welcome steps. The magic moment is the first free cup, so Pip gets kids there fast. Kids earn stars and streaks, and get a friendly reminder on hot afternoons. They keep coming back, and Pip never spams them.",
+p:"a fishing hook with a lemon on it, next to a calendar with a streak of gold stars.",
+b:"Help new users reach the 'aha!' moment fast, then build healthy habits that bring them back.",
+w:[["Onboarding","The first steps that help new users get started."],["Activation","When a new user first gets real value: the 'aha!' moment."],["Hook model","Trigger, action, variable reward, investment: a loop that builds habits. By Nir Eyal."],["Notifications strategy","Deciding when, why and how often to send messages, so they help instead of annoy."],["Gamification","Game ideas like points, streaks and badges that make using the product fun."],["Retention strategies","Ways to keep users coming back: habits, new value, reminders and great support."]],
+h:"Welcome fast, find the aha, gentle hook.",
+g:{k:"order",q:"Put the hook model in order.",it:["Trigger: a hot-afternoon reminder","Action: open the app and order","Variable reward: a surprise flavor of the day","Investment: save a favorite flavor"],ex:"Each loop makes the next trigger stronger. Use it to help users, never to trap them."}},
+
+{id:"money-growth",lv:9,t:"Making money from growth",k:"Monetization, paywalls, upsell, cross-sell, MRR, NRR",
+s:"Pip's free app is popular. Now Pip adds a Pro plan with free delivery. Kids who reach 5 orders see a friendly Pro offer. Big-cup buyers get offered cookies. Schools add more classes each term. Pip tracks the subscription money coming in each month, and compares what schools pay this year with last year.",
+p:"a piggy bank with a little door labeled 'Pro'.",
+b:"Turn value into money fairly, and grow revenue from the customers you already have.",
+w:[["Monetization","How a product turns value into money."],["Paywall","The point where users must pay to get more. Place it after they've seen the value."],["Upsell","Offering a bigger or better version, like a large cup or a Pro plan."],["Cross-sell","Offering a related product, like cookies with lemonade."],["Expansion revenue","Extra money from existing customers through upgrades, more seats or add-ons."],["MRR and ARR","Monthly and annual recurring revenue from subscriptions."],["Net revenue retention (NRR)","This year's revenue from last year's customers, including upgrades minus downgrades and churn. Over 100% means existing customers are growing."]],
+h:"Bigger (upsell), beside (cross-sell), again and again (recurring).",
+g:{k:"pick",q:"Upsell or cross-sell?",b:["Upsell","Cross-sell"],it:[["'Make it a large cup for 10 coins more?'",0],["'Add a cookie with your lemonade?'",1],["'Upgrade to Pro for free delivery?'",0],["'Want a lemon-scented sticker book too?'",1]],ex:"Upsell = a bigger or better version of the same thing. Cross-sell = something extra that goes with it."}},
+
+{id:"pmf",lv:9,t:"Product-market fit",k:"PMF, Sean Ellis test, retention curve, life cycle",
+s:"One rainy day the stand is closed. Kids knock on Pip's door asking for lemonade! Now Pip knows people would be really sad without it. Years later, sales slow down, and Pip starts thinking about what comes next.",
+p:"kids knocking on Pip's door in the rain.",
+b:"Product-market fit is when a clear group of people strongly wants your product. Products also have a life: they start, grow, settle down and fade.",
+w:[["Product-market fit (PMF)","Strong, lasting demand from a clear group of customers."],["Sean Ellis test","Ask: how would you feel if you could no longer use it? If about 40% or more say 'very disappointed', that's a strong sign of fit."],["Retention curve","If it flattens out instead of dropping to zero, people are sticking around."],["Product life cycle","Introduction, growth, maturity, decline."]],
+h:"Would they knock in the rain?",
+g:{k:"order",q:"Put the product life cycle in order.",it:["Introduction","Growth","Maturity","Decline"],ex:"Each stage needs different work: finding fit, scaling up, defending and improving, then refreshing or retiring."},
+c:[["What's a sign of product-market fit?","Users would be very disappointed without it, and retention flattens instead of falling to zero."],["What are the life cycle stages?","Introduction, growth, maturity, decline."]]},
+
+{id:"money",lv:10,t:"Money matters",k:"Revenue, costs, margin, unit economics, CAC, LTV",
+s:"One cup costs Pip 20 coins to make and sells for 50, so each cup earns 30. But the posters that bring in each new kid cost 40 coins. So Pip needs kids to come back again and again.",
+p:"a piggy bank: coins in from cups, coins out for lemons and posters.",
+b:"Over time, a product must bring in more money than it costs. Know your price, your costs and how much a customer is worth.",
+w:[["Revenue","Money coming in."],["Costs","Money going out: lemons, cups, posters, salaries."],["Margin","Money left from each sale after its cost. Here 50 − 20 = 30 coins."],["Unit economics","The profit or loss on one unit, like one cup or one customer."],["Business model","How you make money: one-time sale, subscription, freemium or ads."],["CAC","Customer acquisition cost: what you spend to win one customer."],["LTV","Lifetime value: what a customer brings in over all their time with you. A common rule of thumb is LTV of at least 3 × CAC."]],
+h:"Money in must beat money out.",
+g:{k:"mcq",q:"Each new kid costs 40 coins of posters. Pip earns 30 per cup. How many cups must a new kid buy before Pip earns the 40 back?",o:["1 cup","2 cups","10 cups","None"],a:1,ex:"1 cup earns 30, which isn't enough. 2 cups earn 60, which covers the 40. That's why getting people to come back matters so much."},
+c:[["CAC vs LTV?","CAC = cost to win a customer. LTV = money they bring in over their lifetime."],["What is freemium?","The basic version is free, and people pay for extra features."]]},
+
+{id:"pricing",lv:10,t:"Setting the price",k:"Pricing strategy, packaging, freemium, subscriptions, trials",
+s:"How much should Pip charge? Pip could add a bit on top of the cost, copy the rival's price, or charge what an ice-cold cup is worth to a hot, thirsty kid. Pip builds three plans: Free, Pro and School. Families can try Pro free for a week.",
+p:"three price tags in a row: Free, Pro and School.",
+b:"Price is part of the product. Base it on the value customers get, and package plans so each group finds a fit.",
+w:[["Pricing strategy","How you set the price: cost-plus, competitor-based or value-based."],["Value-based pricing","Setting the price by how much the product is worth to the customer."],["Pricing and packaging","Deciding what goes into each plan or tier, like Basic, Pro and Enterprise."],["Freemium","A free basic plan, with paid plans for more features."],["Subscription","Customers pay regularly, monthly or yearly, to keep using it."],["Free trial","Full access for a limited time, then pay to continue."]],
+h:"Price the value, not just the lemon.",
+g:{k:"pick",q:"Which pricing strategy is it?",b:["Cost-plus","Competitor-based","Value-based"],it:[["A cup costs 20 coins to make, so sell it at 20 + 10 = 30",0],["The stand next door charges 40, so we charge 40",1],["On a 40°C day, a cold cup is worth 60 to a thirsty kid",2]],ex:"Cost-plus starts from your costs. Competitor-based copies the market. Value-based starts from what the customer gets."}},
+
+{id:"money-report",lv:10,t:"The money report",k:"P&L, gross margin, ROI, payback, burn rate, business case",
+s:"Pip wants 5,000 coins for a delivery bike. Grandpa, the investor, asks: what will it earn, and how fast will it pay back? Pip builds a spreadsheet model, writes a business case, and shows the money report: what came in, what went out, and how many months of cash are left.",
+p:"Pip showing a chart to Grandpa, who wears tiny glasses.",
+b:"PMs speak money: show what an idea costs, what it earns, and when it pays back.",
+w:[["P&L","Profit and loss statement: revenue minus costs equals profit, over a period of time."],["Gross margin","(Revenue − direct costs) ÷ revenue, shown as a %."],["ROI","Return on investment: (gain − cost) ÷ cost."],["Payback period","How long it takes to earn back what you spent."],["Burn rate","How much cash a company spends each month."],["Budgeting","Planning how much money to spend, and on what."],["Financial model","A spreadsheet that predicts revenue and costs from assumptions you can change."],["Business case","A document arguing why an investment is worth it, with costs, benefits and risks."]],
+h:"In, out, left over, and back when?",
+g:{k:"mcq",q:"The bike costs 5,000 coins and brings in 1,000 coins of profit each month. What's the payback period?",o:["1 month","5 months","10 months","50 months"],a:1,ex:"5,000 ÷ 1,000 = 5 months. After that, the bike is pure profit."}},
+
+{id:"teaming-up",lv:10,t:"Teaming up with others",k:"Build vs buy vs partner, vendors, contracts, SLAs",
+s:"Pip needs a payment system. Build it? That takes months. Buy one? Fast, but there are monthly fees. Partner with a bank? Shared work and shared customers. Pip buys one from a supplier, signs a contract, and makes sure it promises payments will work 99.9% of the time.",
+p:"Pip shaking hands with a supplier over a contract with a big lemon stamp.",
+b:"You don't have to build everything. Choose wisely, and set clear promises with the companies you work with.",
+w:[["Build vs buy vs partner","Choosing to make something yourself, pay for an existing product, or team up with another company."],["Partnerships and ecosystems","Working with other companies, and the network of products that connect to yours."],["Vendor management","Choosing, managing and reviewing the suppliers you pay."],["Contract","A written agreement of what each side promises."],["SLA","Service level agreement: a promised level of service, like 99.9% uptime or replies within 4 hours."]],
+h:"Make it, buy it, or team up.",
+g:{k:"pick",q:"Build, buy or partner?",b:["Build","Buy","Partner"],it:[["Pip's secret recipe, the thing that makes Pip special",0],["A standard payment system that lots of companies already sell",1],["Selling through a big café chain that brings its own customers",2]],ex:"Build what makes you special. Buy common things. Partner when both sides win."}},
+
+{id:"say-no",lv:11,t:"Saying no nicely",k:"Stakeholders, trade-offs, alignment, disagree and commit",
+s:"Grandma wants cookies. Dad wants lower prices. Sam wants a fancy blender. Pip can't do all three. Pip listens to each one, shows the goal and the numbers, kindly says 'not now', and explains why.",
+p:"Pip smiling and holding up a card that says 'Not now'.",
+b:"Saying yes to everything means doing nothing well. A PM listens to everyone, decides using goals and data, and explains trade-offs openly.",
+w:[["Stakeholder management","Understanding, updating and aligning everyone who affects or is affected by the product: leaders, sales, support, legal and users."],["Trade-off","Choosing one thing means giving up another."],["Alignment","Everyone agreeing on the goal and the priorities."],["Saying no","Kindly declining or delaying requests that don't fit the goal, and explaining why."],["Disagree and commit","After a fair debate, fully back the decision, even if you'd have picked differently."]],
+h:"Listen, link to the goal, say 'not now', explain.",
+g:{k:"mcq",q:"The head of sales wants a feature for one big customer. It doesn't fit the goal. Best move?",o:["Say yes right away","Ignore the email","Learn the real need, compare it to the goal and data, then explain the decision and offer options","Complain to the team"],a:2,ex:"Understand first, decide with the goal and data, then explain. Sometimes the real need can be met in a smaller way."},
+c:[["What is a trade-off?","Choosing one option means giving up another."],["What is 'disagree and commit'?","After a fair debate, fully back the decision even if you disagreed."]]},
+
+{id:"who-decides",lv:11,t:"Who decides?",k:"RACI, decision frameworks, decision logs, conflict, negotiation",
+s:"Two helpers argue about the new cup design. Pip makes a chart: who does the work, who has the final say, who gives advice, and who just needs to know. Pip asks: can we undo this easily? If yes, decide fast. Pip writes every decision in a notebook, and helps both sides find a deal they can live with.",
+p:"a notebook labeled 'Decisions' next to two doors, one that swings both ways.",
+b:"Make it clear who decides, decide at the right speed, write decisions down, and handle conflict with fair deals.",
+w:[["RACI","Responsible (does the work), Accountable (has the final say), Consulted (gives input), Informed (kept updated)."],["Decision-making frameworks","Ways to decide well, like one-way vs two-way doors: decide easy-to-undo choices fast, and hard-to-undo ones carefully."],["Decision log","A record of decisions: what was decided, why, by whom and when."],["Conflict resolution","Helping people disagree well and find a way forward."],["Negotiation","Finding a deal both sides can accept, by understanding what each side really needs."]],
+h:"Who does, who decides, write it down.",
+g:{k:"pick",q:"RACI time: which letter is each person?",b:["R","A","C","I"],it:[["Mia, who designs the new cup",0],["Pip, who gives the final yes or no",1],["Sam, the lemon expert, who gives advice",2],["Grandpa, who just gets an update",3]],ex:"Responsible does it, Accountable decides, Consulted advises, Informed hears about it. Only one person is Accountable."}},
+
+{id:"leading",lv:11,t:"Leading without being the boss",k:"Managing up, cross-functional leadership, meetings, async work",
+s:"Pip leads helpers who aren't Pip's to boss around. Pip keeps Grandpa updated so he's never surprised, runs short meetings that end with clear decisions, writes updates for helpers in other cities, guards time for the important work, and teaches a new helper how to be a PM.",
+p:"Pip as an orchestra conductor, with helpers playing different instruments.",
+b:"PMs lead with trust and clarity: keep leaders informed, bring teams together, respect everyone's time, and help others grow.",
+w:[["Managing up","Keeping your manager informed and aligned, with no surprises, and bringing solutions, not just problems."],["Cross-functional leadership","Getting engineering, design, marketing, sales and support moving toward one goal."],["Effective meetings","A clear goal, an agenda, the right people, and decisions with owners at the end."],["Remote and async work","Working across places and time zones with clear written updates, recorded demos and shared docs."],["Time management","Protecting time for the most important work, not just reacting to messages."],["Mentoring","Helping someone grow by sharing experience and advice."],["Hiring PMs","Defining what the role needs, interviewing fairly, and choosing well."]],
+h:"Inform up, align across, grow others.",
+g:{k:"mcq",q:"What should every meeting end with?",o:["Another meeting","Clear decisions, owners and next steps","Snacks only","Nothing written down"],a:1,ex:"If nobody knows what was decided or who does what next, the meeting didn't work."}},
+
+{id:"storytelling",lv:11,t:"Telling the story",k:"Storytelling, one-pagers, PR-FAQ, executive communication",
+s:"Pip wants money for a lemonade truck. Before building anything, Pip writes a pretend newspaper story from launch day, plus answers to tough questions. Pip shrinks the plan to one page, tells it as a story with Lily as the hero, and starts with the answer when talking to Grandpa.",
+p:"a newspaper headline: 'Pip's Truck Brings Cold Lemonade to Every Street!'",
+b:"Clear stories win support. Write short, start with the point, and make it about the customer.",
+w:[["Storytelling","Explaining with a customer, a problem, a struggle and a happy ending, so people remember."],["One-pager","A one-page summary of the problem, solution, goals and ask."],["PR-FAQ","Amazon's working backwards method: write the launch press release and FAQ before building."],["Presentations","Slides that support your story: one idea per slide, with the point in the title."],["Executive communication","Bottom line first, then key facts, then details only if asked."]],
+h:"Answer first, customer as hero, one page.",
+g:{k:"mcq",q:"Grandpa has 2 minutes. How should Pip start?",o:["With the history of lemons","'I need 5,000 coins for a truck that pays back in 5 months.'","With 40 slides of charts","With a long apology"],a:1,ex:"Leaders want the bottom line first. Details come after, and only if they ask."}},
+
+{id:"in-the-loop",lv:11,t:"Keeping everyone in the loop",k:"Status updates, release notes, demos, customer communication",
+s:"Every Friday, Pip sends a short update: what's done, what's next, and what's stuck. When the app gets new features, Pip writes simple release notes. Pip shows new things live in demos, tells customers before big changes, and makes sure helpers hear about launches before customers do.",
+p:"Pip with a megaphone, a newsletter and a demo screen.",
+b:"Regular, clear communication builds trust. Nobody should be surprised.",
+w:[["Status update","A short regular note: what's done, what's next, what's blocked, and any risks."],["Release notes","A plain-language list of what changed in a release, for users or teams."],["Product demo","Showing the product working, live, to make it real."],["Customer communication","Telling customers about changes, outages and news, clearly and early."],["Internal launch announcement","Telling your own company about a launch before customers hear about it."]],
+h:"Done, next, blocked. No surprises.",
+g:{k:"order",q:"Put a big launch's messages in the right order.",it:["Tell the internal team","Train support and sales","Tell customers","Share the release notes"],ex:"Your own people should never learn about a launch from a customer."}},
+
+{id:"ethics",lv:11,t:"Doing the right thing",k:"Dark patterns, privacy, data laws, trust and safety, security",
+s:"Sam says: let's hide the small cup so people have to buy the big one. Pip says no. Instead, Pip adds a lower counter for kids in wheelchairs, collects only the data it really needs, never shares anyone's name without asking, and removes mean comments from the app.",
+p:"a fair stand with a low counter, big clear price signs, and a padlock on the order book.",
+b:"Great products earn trust. Don't trick users, protect their data, follow the law, and keep people safe.",
+w:[["Dark pattern","A design that tricks people, like a hidden cancel button or a surprise fee."],["Privacy","Collecting only the data you need, and asking permission."],["Privacy by design","Building privacy in from the start, like collecting less data and protecting it by default."],["Data protection laws","Rules about personal data, like GDPR in Europe and India's Digital Personal Data Protection (DPDP) Act, 2023."],["Trust and safety","Keeping users safe from fraud, abuse and harmful content."],["Content moderation","Reviewing and removing harmful content that users post."],["Security standards","Certifications showing a company protects data well, like SOC 2 and ISO 27001."]],
+h:"Fair, safe, for everyone.",
+g:{k:"pick",q:"Okay or not okay?",b:["Okay","Not okay"],it:[["Hiding the 'cancel subscription' button",1],["Adding captions to videos",0],["Selling users' data without asking",1],["Showing the full price before checkout",0]],ex:"Trust takes years to build and one trick to lose."},
+c:[["What is a dark pattern?","A design that tricks users into doing something they didn't mean to."],["What does accessibility mean?","Making products usable for people with disabilities."]]},
+
+{id:"product-types",lv:12,t:"Many kinds of products",k:"B2B SaaS, B2C, marketplaces, platforms, mobile, hardware",
+s:"Pip's company grows in many directions: ordering software sold to schools, a fun app for kids, a marketplace where many stands sell, a toolkit that lets developers add lemonade ordering to their own apps, a tool for Pip's own helpers, and a smart cooler you can hold!",
+p:"a family photo of products: a laptop, a phone, a market stall and a little robot cooler.",
+b:"PM skills are the same everywhere, but each kind of product has its own challenges.",
+w:[["B2B SaaS","Software sold to businesses as a subscription. The buyer is often not the user, and sales take longer."],["B2C apps","Products for individual consumers. Huge scale, quick decisions, and emotions matter."],["Marketplaces","Connecting two sides, like buyers and sellers. You need both to start: the chicken-and-egg problem."],["Platform and API PM","Products that other teams or developers build on. Your users are developers."],["Developer tools PM","Products for programmers, where docs, reliability and speed matter most."],["Internal tools PM","Products for your own company's staff, like tools for support teams or warehouses."],["Mobile PM","Phone apps: small screens, app store reviews, notifications and offline use."],["Hardware PM","Physical products: manufacturing, long lead times, and mistakes are hard to fix after shipping."]],
+h:"Same skills, different playgrounds.",
+g:{k:"mcq",q:"What's the hardest early problem for a marketplace?",o:["Choosing a logo","Getting buyers without sellers, and sellers without buyers","Writing release notes","Picking a font"],a:1,ex:"Buyers come for sellers, and sellers come for buyers. Most marketplaces start by building one side first."}},
+
+{id:"pm-industries",lv:12,t:"PM jobs in different worlds",k:"Fintech, e-commerce, EdTech, HealthTech, gaming, growth, data, technical PM",
+s:"Pip's friends become PMs too. One works on payments, with strict rules from the Reserve Bank. One runs an online shop. One builds a learning app, one a health app, and one a game. Others focus on growth, on data platforms, or on deep technical systems.",
+p:"a row of doors with signs: Bank, Shop, School, Hospital and Arcade.",
+b:"Each industry adds its own users, rules and measures of success. The core PM skills carry over.",
+w:[["Fintech and regulated products","Money and other regulated areas: strict rules, security and compliance, like RBI rules for payments in India."],["E-commerce PM","Search, product pages, cart, checkout, delivery and returns."],["EdTech PM","Learning products, where learners, teachers and parents all matter, and learning outcomes count."],["HealthTech PM","Health products, where patient safety, privacy and regulation come first."],["Gaming PM","Fun, engagement, live events and in-game economies."],["Growth PM","Focuses on acquisition, activation, retention and monetization experiments."],["Data PM","Builds data platforms and data products for other teams."],["Technical PM","Owns deeply technical products, like infrastructure or APIs, and works very closely with engineers."]],
+h:"Same PM, different costume.",
+g:{k:"pick",q:"Which PM is it?",b:["Fintech","E-commerce","Growth","HealthTech"],it:[["Making UPI payments safe and following RBI rules",0],["Making checkout faster so fewer carts get abandoned",1],["Running onboarding experiments to lift activation",2],["Keeping patient records private and safe",3]],ex:"Every world has its own priorities, but you use the same PM toolkit."}},
+
+{id:"ai-101",lv:12,t:"AI products 101",k:"AI PM, LLMs, hallucinations, evals, human-in-the-loop",
+s:"Pip adds a chat helper to the app: 'Which flavor should I try?' It's clever, but sometimes it confidently invents flavors that don't exist! So Pip tests it on 200 real questions before launch, shows where answers come from, lets kids report a wrong answer, and has a person check anything risky.",
+p:"a friendly robot holding a lemon and a clipboard of test questions.",
+b:"AI products don't always give the same answer, and they can be wrong. Test quality carefully, design for mistakes, and keep people safe.",
+w:[["AI/ML product management","Managing products whose behavior is learned from data, so results are likely, not guaranteed."],["LLM","Large language model: AI trained on huge amounts of text that writes by predicting the next words."],["Hallucination","When AI confidently says something false."],["AI evals","Tests that measure the quality of AI answers on a set of real examples, before and after every change."],["AI UX","Designing for AI: set expectations, show sources, let users correct mistakes, and handle errors gracefully."],["Human-in-the-loop","A person reviews or approves AI output where mistakes would be costly."],["Responsible AI","Building AI that is safe, fair, private and transparent."],["AI bias and fairness","Checking that AI doesn't treat groups of people unfairly because of skewed data."]],
+h:"Smart but not perfect: test it, show it, check it.",
+g:{k:"mcq",q:"Before launching the chat helper, what's the most important step?",o:["Pick a cute robot name","Run evals on real questions to measure answer quality","Launch to everyone and hope","Make the answers longer"],a:1,ex:"Evals turn 'it seems good' into numbers you can track every time the AI changes."}},
+
+{id:"build-ai",lv:12,t:"Building with AI",k:"Prompting, RAG, agents, fine-tuning, model choice, AI costs",
+s:"Pip's AI helper gets new powers. Pip writes it clear instructions. It looks up Pip's real menu before answering, so it stops inventing flavors. Now it can place orders and book delivery by itself. Pip compares AI models for quality, speed and price, and keeps the bill under control.",
+p:"the robot reading Pip's menu book before it answers.",
+b:"Know the main ways to build AI features and their trade-offs: quality, speed, cost and safety.",
+w:[["Prompting","Writing clear instructions and examples so the AI does what you want."],["RAG","Retrieval-augmented generation: look up the right documents first, then let the AI answer using them."],["AI agent","AI that takes several steps on its own, using tools, to reach a goal."],["Fine-tuning","Training an existing model further on your own examples."],["Model selection","Choosing an AI model based on quality, speed, cost and privacy needs."],["AI cost management","Keeping AI costs under control with smaller models, caching and shorter prompts."]],
+h:"Tell it, feed it, let it act, pick it, watch the bill.",
+g:{k:"pick",q:"Which technique fits?",b:["RAG","Fine-tuning","AI agent","Prompting"],it:[["The helper must answer from today's real menu",0],["Teach a model Pip's special style using 1,000 examples",1],["The helper places the order and books delivery by itself",2],["Tell it: 'Answer in one friendly sentence for kids'",3]],ex:"Prompting gives instructions. RAG gives facts. Fine-tuning teaches a style or skill. Agents take actions."}},
+
+{id:"tools-plan",lv:13,t:"Your toolbox: plan and talk",k:"Jira, Confluence, Notion, Figma, Miro, Slack and more",
+s:"Pip's team uses a set of tools every day. A board tracks every task. A wiki keeps the documents. A design tool holds Mia's screens. An online whiteboard holds brainstorms. A chat app keeps everyone talking, and short videos explain things without a meeting.",
+p:"a toolbox holding a sticky-note board, a notebook, a paintbrush and a walkie-talkie.",
+b:"Tools change, but the jobs stay the same: track work, write docs, design, brainstorm and talk.",
+w:[["Jira","A popular tracker for tasks, bugs and sprints in Agile teams."],["Linear","A fast, simple issue tracker for software teams."],["Asana","A project and task management tool for teams."],["Trello","Simple Kanban boards with cards and columns."],["Confluence","A team wiki for docs like PRDs and meeting notes. Often used with Jira."],["Notion","An all-in-one workspace for docs, wikis and simple databases."],["Productboard","A product tool for collecting feedback, prioritizing ideas and sharing roadmaps."],["Figma","A shared online design tool for screens and prototypes."],["Miro","An online whiteboard for brainstorms, journey maps and workshops."],["Lucidchart","A tool for diagrams and flowcharts."],["Slack","Team chat organized into channels."],["Loom","Quick screen-recording videos that explain things without a meeting."]],
+h:"Track, write, design, draw, talk.",
+g:{k:"pick",q:"Which tool would you open?",b:["Jira","Figma","Miro","Confluence"],it:[["Log a bug for the engineers to fix this sprint",0],["Look at Mia's new checkout screen design",1],["Run a brainstorm with sticky notes on a giant board",2],["Write the PRD in the team wiki",3]],ex:"Jira tracks work. Figma holds designs. Miro is a whiteboard. Confluence holds documents."}},
+
+{id:"tools-data",lv:13,t:"Your toolbox: data and tests",k:"Mixpanel, Amplitude, Hotjar, Optimizely, Tableau and more",
+s:"Pip's data shelf is full of helpers. Some show funnels and retention. Some replay what kids did on screen and show where they tapped most. Some run A/B tests and flip feature switches. Some turn data into charts for the whole company. And an AI assistant helps Pip draft and summarize.",
+p:"a shelf of jars labeled Funnels, Heatmaps, Tests, Switches and Charts.",
+b:"Know what each type of data tool does, so you can pick the right one quickly.",
+w:[["Mixpanel","Product analytics: events, funnels, retention and user flows."],["Amplitude","Product analytics for user behavior, funnels and cohorts."],["Google Analytics","Analytics for website and app traffic, and where visitors come from."],["Pendo","Product analytics plus in-app guides and feedback."],["Hotjar","Heatmaps, session recordings and on-site surveys."],["FullStory","Session replay: watch what users did, to find where they struggle."],["Dovetail","A research tool for storing, tagging and finding patterns in interview notes."],["Optimizely","An experimentation platform for running A/B tests."],["LaunchDarkly","Feature flag management: turn features on for chosen users."],["Looker","Business intelligence: dashboards and reports on company data."],["Tableau","Data visualization for charts and dashboards."],["Power BI","Microsoft's business intelligence and dashboard tool."],["SQL tools","Places to write SQL against company data, like BigQuery or Metabase."],["AI assistants","Tools like ChatGPT and Claude that help draft PRDs, summarize research and analyze data. Always check their work."]],
+h:"Count it, watch it, test it, chart it.",
+g:{k:"pick",q:"Which type of tool is it?",b:["Product analytics","Session replay","Experiments","BI dashboards"],it:[["Amplitude",0],["FullStory",1],["Optimizely",2],["Tableau",3],["Mixpanel",0],["Power BI",3]],ex:"Analytics counts behavior. Replay shows it. Experiment tools test it. BI shares it across the company."}},
+
+{id:"pm-job",lv:13,t:"Getting the PM job",k:"Career ladder, APM programs, switching in, resume, portfolio, salary",
+s:"Pip grows from helper to PM, then senior PM, and dreams of leading many PMs one day. Pip's friend joins a program for new graduates. Another friend switches over from engineering. They write resumes full of results, build small portfolios, meet PMs at events, and negotiate their offers politely.",
+p:"Pip climbing a ladder with rungs labeled APM, PM, Senior PM, Director, VP and CPO.",
+b:"There are many paths into PM. Show impact with numbers, show your thinking with real work, and build relationships.",
+w:[["PM career ladder","Associate PM → PM → Senior PM → Group or Principal PM → Director → VP → CPO."],["APM programs","Entry-level PM programs, often for new graduates, with training and mentoring."],["Switching into PM","Moving from engineering, design, analytics, consulting or support by using your transferable skills."],["PM resume","Show impact with numbers: action + result, like 'cut checkout time by 30%'."],["PM portfolio","Case studies of products you built, improved or analyzed, showing your thinking."],["Networking","Building real relationships with PMs through events, communities and referrals."],["Salary negotiation","Researching market pay, knowing your value, and asking politely for a fair offer."]],
+h:"Climb with proof: numbers, stories, people.",
+g:{k:"mcq",q:"Which resume line is strongest?",o:["Responsible for the checkout page","Worked on many features","Redesigned checkout, cutting drop-off by 18% in 2 months","Good team player"],a:2,ex:"Action + measurable result + timeframe. Show impact, not just duties."}},
+
+{id:"interview-practice",lv:13,t:"Interview practice",k:"Teardowns, case studies, take-homes, mock interviews, 30-60-90",
+s:"Before the big interview, Pip practises. Pip picks apart a famous app: who it's for, how it makes money, what to improve. Pip finishes a take-home case, rehearses presenting it, does mock interviews with friends, and prepares a plan for the first 90 days in the job.",
+p:"Pip in front of a mirror, practising with a toy microphone.",
+b:"Interviews reward practice. Do teardowns, rehearse out loud, and show how you'd start the job.",
+w:[["Product teardown","Breaking down an existing product: its users, problem, business model, strengths, and what you'd improve."],["Case study","A realistic product problem to solve, out loud or in writing."],["Take-home assignment","A product task you complete at home, like a PRD or a strategy, often presented later."],["Case presentation","Presenting your take-home or case solution, then answering questions."],["Mock interview","A practice interview with a friend or mentor, with honest feedback."],["30-60-90 day plan","Your plan for the first 30 days (learn), 60 days (contribute) and 90 days (lead)."]],
+h:"Tear down, practise out loud, plan 90 days.",
+g:{k:"order",q:"Put the 30-60-90 plan in order.",it:["First 30 days: learn the users, product and team","By day 60: deliver early wins","By day 90: own the roadmap and lead"],ex:"Learn first, then contribute, then lead."}},
+
+{id:"interviews",lv:13,t:"Boss level: PM interviews",k:"Product sense, CIRCLES, metrics, estimation, STAR",
+s:"Pip wants to be a PM at a big juice company! The interviewer asks: design a lemonade for astronauts. Pip doesn't panic. Pip follows the steps: understand, pick a user, list needs, choose, brainstorm, weigh up, wrap up.",
+p:"Pip climbing seven steps up to a trophy.",
+b:"PM interviews test how you think. Use a simple structure, think out loud, pick a user, prioritize and explain your trade-offs.",
+w:[["Product sense","Your instinct for what makes a product good for its users, built by studying lots of products."],["Product design question","'Design X for Y.' Use the CIRCLES steps in the game below."],["Metrics question","'How would you measure success?' Start from the goal, then pick a North Star and a few supporting numbers."],["Estimation question","'How many cups of lemonade sell each day in Mumbai?' Break it into smaller guesses and multiply."],["Behavioral question","'Tell me about a time when…' Answer with STAR: Situation, Task, Action, Result."]],
+h:"CIRCLES for design, STAR for stories.",
+g:{k:"order",q:"Put the CIRCLES steps in order.",it:["Comprehend the situation","Identify the customer","Report customer needs","Cut through prioritization","List solutions","Evaluate trade-offs","Summarize"],ex:"C, I, R, C, L, E, S. Practise it out loud on everyday things: a better umbrella, an app for grandparents, a school bus."},
+c:[["What does CIRCLES stand for?","Comprehend, Identify, Report, Cut, List, Evaluate, Summarize."],["What does STAR stand for?","Situation, Task, Action, Result."]]}
+);
+
+const N=L.length,KEY="pip-pm-stand-v2",OLDKEY="pip-pm-stand-v1",DAY=864e5,INT=[0,1,2,4,7,15];
+const OLD=["product","pm-role","problem-first","four-risks","users","questions","jtbd","market","vision","goals","prioritize","mvp","roadmap","write-it","agile","pencil","tech","launch","pirate","ab-test","bml","money","say-no","pmf","ethics","interviews"];
+let st={done:{},notes:{},cards:{}};
+const load=s=>{if(s&&typeof s==="object"){st.done=s.done||{};st.notes=s.notes||{};st.cards=s.cards||{}}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+try{
+  const raw=localStorage.getItem(KEY);
+  if(raw)load(JSON.parse(raw));
+  else{
+    const o=JSON.parse(localStorage.getItem(OLDKEY)||"null");
+    if(o&&typeof o==="object"){
+      Object.keys(o.done||{}).forEach(n=>{const id=OLD[n-1];if(id)st.done[id]=1});
+      Object.keys(o.notes||{}).forEach(n=>{const id=OLD[n-1];if(id)st.notes[id]=o.notes[n]});
+      Object.keys(o.cards||{}).forEach(k=>{const p=k.split("-"),id=OLD[p[0]-1];if(id)st.cards[id+"-"+p[1]]=o.cards[k]});
+      save();
+    }
+  }
+}catch(e){}
+const $=id=>document.getElementById(id);
+const home=$("home"),view=$("view");
+const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg>';
+const LS=L.map((x,i)=>Object.assign({n:i+1},x));
+const isDone=n=>!!st.done[LS[n-1].id];
+const CARDS=LS.flatMap(x=>(x.c||[]).map((c,k)=>({id:x.id+"-"+k,n:x.n,lv:x.lv,q:c[0],a:c[1],term:false})).concat(x.w.map((w,k)=>({id:x.id+"-w"+k,n:x.n,lv:x.lv,q:w[0],a:w[1],term:true}))));
+const TOPICS=LS.flatMap(x=>x.w.map(w=>({t:w[0],m:w[1],n:x.n,lv:x.lv}))).sort((a,b)=>a.t.localeCompare(b.t,"en",{sensitivity:"base"}));
+const doneN=()=>LS.filter(x=>st.done[x.id]).length;
+const nextUp=()=>{const x=LS.find(x=>!st.done[x.id]);return x?x.n:1};
+const box=c=>(st.cards[c.id]||{}).b||0;
+const isDue=c=>{const r=st.cards[c.id];return !r||r.due<=Date.now()};
+const dueCards=()=>CARDS.filter(c=>isDone(c.n)&&isDue(c));
+const shuffle=a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
+const PRAISE=["Yes! Great job!","You got it!","Super!","Nailed it!","Pip is proud of you!"];
+let last=0,G=null,HIDE=false,TQ="";
+const R={mode:"due",lv:0,q:[],i:0,flip:false,base:0,missed:new Set()};
+
+function updNav(){const d=dueCards().length;$("due").textContent=d?String(d):""}
+function mark(t){document.querySelectorAll(".tabs a").forEach(a=>{if(a.dataset.t===t)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")})}
+function fb(html,cls){const f=$("fb");if(!f)return;f.innerHTML=html;f.className="fb"+(cls?" "+cls:"")}
+function party(){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const cols=["#ffd23f","#ff5a5f","#2bb673","#2f9be0","#8a5cf6","#ff8a1f"],p=document.createElement("div");
+  p.className="party";
+  p.innerHTML=Array.from({length:36},(_,i)=>`<i style="left:${(Math.random()*100).toFixed(1)}%;background:${cols[i%6]};--dx:${Math.round(Math.random()*160-80)}px;--r:${Math.round(Math.random()*720-360)}deg;animation-delay:${(Math.random()*.25).toFixed(2)}s"></i>`).join("");
+  document.body.appendChild(p);setTimeout(()=>p.remove(),1900);
+}
+
+function showHome(){
+  home.hidden=false;view.hidden=true;view.innerHTML="";
+  const d=doneN(),nx=nextUp(),go=$("go");
+  $("mbar").style.width=(d/N*100)+"%";
+  $("mtxt").textContent=d===N?"All "+N+" lessons done. You're a Captain!":d+" of "+N+" lessons done";
+  go.href="#lesson-"+nx;go.textContent=(d?"Continue: lesson ":"Start lesson ")+nx;
+  $("levels").innerHTML=LV.map((v,i)=>{
+    const ls=LS.filter(x=>x.lv===i+1),dn=ls.filter(x=>st.done[x.id]).length;
+    return `<section class="lvl lv${i+1} band" id="level-${i+1}"><div class="lgrid"><div class="lside"><h2>Level ${i+1}: ${v.n}</h2><p>${v.d}</p><p class="lprog">Lessons ${ls[0].n} to ${ls[ls.length-1].n} · ${dn} of ${ls.length} done</p></div><ol class="path">${ls.map(x=>`<li><a class="row${st.done[x.id]?" done":""}" id="row-${x.n}" href="#lesson-${x.n}"><span class="num">${x.n}</span><span class="rt"><b>${x.t}</b><small>${x.k}</small></span><span class="star" title="${st.done[x.id]?"Done":"Not done yet"}">${STAR}</span></a></li>`).join("")}</ol></div></section>`;
+  }).join("");
+}
+
+function showLesson(n){
+  home.hidden=true;view.hidden=false;last=n;
+  const x=LS[n-1],v=LV[x.lv-1],done=!!st.done[x.id];
+  const nx=n<N?`<a class="btn pri" href="#lesson-${n+1}">Next: ${LS[n].t}</a>`:`<a class="btn pri" href="#review">Review all cards</a>`;
+  const pv=n>1?`<a class="btn" href="#lesson-${n-1}">Back to lesson ${n-1}</a>`:"";
+  view.innerHTML=`<div class="lv${x.lv}"><section class="lhead band"><div class="lw"><div class="lnav"><a class="btn sm" href="#map">All lessons</a><span>Lesson ${n} of ${N}</span></div><div class="ltitle"><span class="bignum">${n}</span><h1>${x.t}</h1></div><p class="lmeta">Level ${x.lv}: ${v.n} · ${x.k}</p></div></section>
+  <div class="lpad"><div class="lw">
+  <section class="blk story"><h2>The story</h2><p>${x.s}</p><p class="see"><b>Picture this:</b> ${x.p}</p></section>
+  <section class="blk"><h2>The big idea</h2><p class="big">${x.b}</p></section>
+  <section class="blk"><h2>Grown-up words</h2><p class="hint">${x.w.length} topics in this lesson. Guess what each one means first, then tap to check.</p><div class="flips">${x.w.map(w=>`<button class="flip" type="button" aria-pressed="false"><span class="fr">${w[0]}</span><span class="tp">Tap to flip</span><span class="bk">${w[1]}</span></button>`).join("")}</div></section>
+  <section class="blk"><h2>Memory hook</h2><p class="hook">${x.h}</p><p class="hint">Say it out loud three times. A silly voice helps it stick.</p></section>
+  <section class="blk"><h2>Play</h2><div id="game"></div><p class="fb" id="fb" aria-live="polite"></p></section>
+  <section class="blk"><h2>Say it back</h2><label for="say">Explain this lesson to a 5-year-old in one sentence.</label><textarea id="say" rows="3" placeholder="Type it like you're talking to a little kid"></textarea><p class="hint" id="saved">Putting it in your own words is the best way to remember it.</p></section>
+  <div class="lfoot"><button class="btn${done?" isdone":""}" id="markb" type="button">${done?"Done ✓":"Mark as done"}</button><div class="lnext">${pv}${nx}</div></div>
+  </div></div></div>`;
+  $("say").value=st.notes[x.id]||"";
+  G={n,id:x.id,g:x.g,won:false,solved:{},picked:[],pool:[]};
+  if(x.g.k==="order"){let p;do{p=shuffle(x.g.it.map((_,i)=>i))}while(p.every((q,i)=>q===i));G.pool=p}
+  drawGame();
+}
+function drawGame(){
+  const g=G.g,el=$("game");
+  if(g.k==="mcq")el.innerHTML=`<p class="gq">${g.q}</p><div class="opts">${g.o.map((o,i)=>`<button class="opt" type="button" data-mcq="${i}">${o}</button>`).join("")}</div>`;
+  else if(g.k==="pick")el.innerHTML=`<p class="gq">${g.q}</p>${g.it.map((it,i)=>`<div class="prow" id="pr${i}"><p>${it[0]}</p><div class="chips">${g.b.map((b,j)=>`<button class="chip" type="button" data-pick="${i}-${j}">${b}</button>`).join("")}</div></div>`).join("")}`;
+  else drawOrder();
+}
+function drawOrder(){
+  const g=G.g,full=G.picked.length===g.it.length,wrong=full&&G.picked.some((v,i)=>v!==i);
+  let justWon=false;if(full&&!wrong&&!G.won){G.won=true;justWon=true}
+  $("game").innerHTML=`<p class="gq">${g.q}</p><ol class="seq">${G.picked.map((v,i)=>`<li><button type="button" class="ochip${G.won?" ok":(full&&v!==i?" no":"")}" data-un="${i}"${G.won?" disabled":""}>${g.it[v]}</button></li>`).join("")}${g.it.slice(G.picked.length).map((_,i)=>`<li><span class="slot">${i===0?"Tap an answer below":""}</span></li>`).join("")}</ol>${G.pool.length?`<div class="pool">${G.pool.map(v=>`<button type="button" class="chip" data-ord="${v}">${g.it[v]}</button>`).join("")}</div>`:""}`;
+  if(justWon)celebrate();else if(wrong)fb("Almost! Tap the red ones to send them back, then try again.","no");else if(!G.won)fb("","");
+}
+function setMark(){const m=$("markb");if(!m)return;const d=!!st.done[G.id];m.textContent=d?"Done ✓":"Mark as done";m.classList.toggle("isdone",d)}
+function celebrate(){
+  fb(`<b>${PRAISE[Math.floor(Math.random()*PRAISE.length)]}</b> ${G.g.ex}`,"ok");
+  if(!st.done[G.id]){st.done[G.id]=1;save()}
+  setMark();party();updNav();
+}
+function wig(b){b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake")}
+
+function buildR(){
+  let q=R.mode==="due"?dueCards().sort((a,b)=>box(a)-box(b)):CARDS.slice();
+  if(R.lv)q=q.filter(c=>c.lv===R.lv);
+  R.q=q;R.i=0;R.flip=false;R.base=q.length;R.missed=new Set();
+}
+function showReview(){home.hidden=true;view.hidden=false;last=0;R.mode=doneN()?"due":"all";buildR();drawR()}
+function drawR(){
+  const dc=dueCards().length;let body;
+  if(!R.q.length){
+    body=R.mode==="due"&&!doneN()?`<div class="empty"><h2>No cards due yet</h2><p>Finish a lesson and its cards show up here on a smart schedule. Or practise any cards right now.</p><button class="btn pri" type="button" data-mode="all">Practise all cards</button></div>`
+    :R.mode==="due"?`<div class="empty"><h2>Nothing due right now</h2><p>You've reviewed everything that's due${R.lv?" in this level":""}. Come back tomorrow: the cards you know least come back first.</p><button class="btn" type="button" data-mode="all">Practise all cards anyway</button></div>`
+    :`<div class="empty"><h2>No cards here</h2><p>Pick another level.</p></div>`;
+  }else if(R.i>=R.q.length){
+    body=`<div class="empty"><h2>Round finished!</h2><p>You knew ${R.base-R.missed.size} of ${R.base} cards the first time.</p><button class="btn pri" type="button" data-again="1">Go again</button></div>`;
+  }else{
+    const c=R.q[R.i],x=LS[c.n-1],bx=box(c);
+    body=`<p class="rcount">Card ${R.i+1} of ${R.q.length} · Lesson ${c.n}: ${x.t}</p><div class="lv${x.lv}"><button type="button" class="fcard" id="fcard" aria-pressed="${R.flip}"><span class="fkind">${c.term?"Topic":"Question"}</span><span class="fq">${c.q}</span>${R.flip?`<span class="fa">${c.a}</span>`:`<span class="ftap">${c.term?"Say what it means out loud, then tap to flip.":"Say your answer out loud, then tap to flip."}</span>`}</button>${R.flip?`<div class="rbtns"><button class="btn" type="button" data-rv="0">Forgot it</button><button class="btn pri" type="button" data-rv="1">Knew it</button></div>`:""}<p class="hint">Card strength: <span class="dots">${[1,2,3,4,5].map(k=>`<i class="${k<=bx?"f":""}"></i>`).join("")}</span></p></div>`;
+  }
+  const opts=`<option value="0"${R.lv?"":" selected"}>All levels</option>`+LV.map((v,i)=>`<option value="${i+1}"${R.lv===i+1?" selected":""}>Level ${i+1}: ${v.n}</option>`).join("");
+  view.innerHTML=`<section class="rhead band"><div class="lw"><h1>Review cards</h1><p>Every topic is a card. Cards you know come back later, and cards you forget come back sooner. Five minutes a day keeps all ${N} lessons fresh.</p><div class="seg" role="group" aria-label="Which cards"><button type="button" data-mode="due" aria-pressed="${R.mode==="due"}">Due now (${dc})</button><button type="button" data-mode="all" aria-pressed="${R.mode==="all"}">All ${CARDS.length} cards</button></div><div class="rsel"><label for="rlv">Show</label><select id="rlv">${opts}</select></div></div></section><div class="lpad"><div class="lw">${body}</div></div>`;
+}
+
+function showTopics(){
+  home.hidden=true;view.hidden=false;last=0;
+  view.innerHTML=`<section class="rhead band"><div class="wrap"><h1>All ${TOPICS.length} topics</h1><p>Every topic in the course, A to Z. Search for one, then tap it to open the lesson that teaches it.</p><label class="fkind" for="tq" style="color:inherit;display:block;margin-top:14px">Search topics</label><input class="tsearch" id="tq" type="search" autocomplete="off" placeholder="Try 'roadmap', 'SQL' or 'pricing'"><p class="tcount" id="tcount"></p></div></section><div class="lpad"><div class="wrap"><ol class="tlist" id="tlist"></ol></div></div>`;
+  const q=$("tq");q.value=TQ;drawTList();
+}
+function drawTList(){
+  const q=TQ.trim().toLowerCase();
+  const list=q?TOPICS.filter(t=>t.t.toLowerCase().includes(q)||t.m.toLowerCase().includes(q)):TOPICS;
+  $("tcount").textContent=q?`${list.length} of ${TOPICS.length} topics match`:`Showing all ${TOPICS.length} topics`;
+  $("tlist").innerHTML=list.length?list.map(t=>`<li class="lv${t.lv}"><a class="trow" href="#lesson-${t.n}"><b>${t.t}</b><i>Lesson ${t.n}</i><span>${t.m}</span></a></li>`).join(""):`<li class="tempty">No topics match. Try a shorter word.</li>`;
+}
+
+function showHooks(){home.hidden=true;view.hidden=false;last=0;drawH()}
+function drawH(){
+  view.innerHTML=`<section class="rhead band"><div class="wrap"><h1>Memory wall</h1><p>All ${N} memory hooks on one page. Hide them, try to say each one, then tap to peek.</p><div class="seg"><button type="button" id="hideb" aria-pressed="${HIDE}">${HIDE?"Show all hooks":"Hide hooks and test me"}</button></div></div></section><div class="lpad"><div class="wrap">${LV.map((v,i)=>`<section class="wall lv${i+1}"><h2>Level ${i+1}: ${v.n}</h2><ol>${LS.filter(x=>x.lv===i+1).map(x=>`<li><a class="num" href="#lesson-${x.n}" aria-label="Open lesson ${x.n}">${x.n}</a><div><b>${x.t}</b><button type="button" class="hk${HIDE?" cov":""}"><span class="hv">${x.h}</span><span class="pk">Tap to peek</span></button></div></li>`).join("")}</ol></section>`).join("")}</div></div>`;
+}
+
+view.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b||!view.contains(b))return;
+  const d=b.dataset;
+  if(b.classList.contains("flip")){const on=b.classList.toggle("on");b.setAttribute("aria-pressed",String(on));return}
+  if(d.mcq!==undefined){
+    if(G.won)return;
+    if(+d.mcq===G.g.a){b.classList.add("ok");G.won=true;view.querySelectorAll(".opt").forEach(o=>{o.disabled=true});celebrate()}
+    else{b.classList.add("no");b.disabled=true;wig(b);fb("Not quite. Try another one.","no")}
+    return}
+  if(d.pick!==undefined){
+    const [i,j]=d.pick.split("-").map(Number);if(G.solved[i])return;
+    const row=$("pr"+i);
+    if(G.g.it[i][1]===j){b.classList.add("ok");row.classList.add("solved");G.solved[i]=1;row.querySelectorAll(".chip").forEach(c=>{c.disabled=true});
+      if(Object.keys(G.solved).length===G.g.it.length){G.won=true;celebrate()}else fb("","")}
+    else{b.classList.add("no");b.disabled=true;wig(b);fb("Hmm, not that one. Try again.","no")}
+    return}
+  if(d.ord!==undefined){const v=+d.ord;G.pool=G.pool.filter(q=>q!==v);G.picked.push(v);drawOrder();return}
+  if(d.un!==undefined){if(G.won)return;const v=G.picked.splice(+d.un,1)[0];G.pool.push(v);drawOrder();return}
+  if(b.id==="markb"){if(st.done[G.id])delete st.done[G.id];else{st.done[G.id]=1;party()}save();setMark();updNav();return}
+  if(d.mode){R.mode=d.mode;buildR();drawR();return}
+  if(d.again){buildR();drawR();return}
+  if(b.id==="fcard"){R.flip=!R.flip;drawR();const f=$("fcard");if(f)f.focus();return}
+  if(d.rv!==undefined){
+    const c=R.q[R.i],r=st.cards[c.id]||{b:0,due:0};
+    if(d.rv==="1"){r.b=Math.min(r.b+1,5);r.due=Date.now()+INT[r.b]*DAY}
+    else{r.b=0;r.due=Date.now();R.q.push(c);R.missed.add(c.id)}
+    st.cards[c.id]=r;save();R.i++;R.flip=false;drawR();updNav();
+    const f=$("fcard");if(f)f.focus();return}
+  if(b.id==="hideb"){HIDE=!HIDE;drawH();return}
+  if(b.classList.contains("hk")){b.classList.toggle("cov");return}
+});
+view.addEventListener("input",e=>{
+  if(e.target.id==="say"&&G){st.notes[G.id]=e.target.value;save();$("saved").textContent="Saved on this device."}
+  if(e.target.id==="tq"){TQ=e.target.value;drawTList()}
+});
+view.addEventListener("change",e=>{if(e.target.id==="rlv"){R.lv=+e.target.value;buildR();drawR();const s=$("rlv");if(s)s.focus()}});
+
+function route(){
+  const h=location.hash.slice(1),m=/^lesson-(\d+)$/.exec(h);
+  if(m&&+m[1]>=1&&+m[1]<=N){showLesson(+m[1]);mark("map");window.scrollTo(0,0)}
+  else if(h==="review"){showReview();mark("review");window.scrollTo(0,0)}
+  else if(h==="topics"){showTopics();mark("topics");window.scrollTo(0,0)}
+  else if(h==="hooks"){showHooks();mark("hooks");window.scrollTo(0,0)}
+  else{
+    const from=last;showHome();mark("map");last=0;
+    const r=from?$("row-"+from):null;
+    if(r)r.scrollIntoView({block:"center"});else window.scrollTo(0,0);
+  }
+  updNav();
+}
+window.addEventListener("hashchange",route);
+route();
+
+}
+</script>
+</body>
+</html>
